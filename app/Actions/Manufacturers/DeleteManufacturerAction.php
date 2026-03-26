@@ -20,7 +20,7 @@ class DeleteManufacturerAction
      * @throws ItemStillHasLicenses
      * @throws ItemStillHasConsumables
      */
-    public static function run(Manufacturer $manufacturer): bool
+    static function run(Manufacturer $manufacturer): bool
     {
         $manufacturer->loadCount([
             'assets as assets_count',
@@ -55,8 +55,9 @@ class DeleteManufacturerAction
         }
 
         $manufacturer->delete();
-        // dd($manufacturer);
+        //dd($manufacturer);
 
         return true;
     }
+
 }

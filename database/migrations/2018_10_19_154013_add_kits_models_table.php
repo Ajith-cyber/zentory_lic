@@ -1,7 +1,9 @@
 <?php
 
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
+
 
 class AddKitsModelsTable extends Migration
 {
@@ -12,16 +14,16 @@ class AddKitsModelsTable extends Migration
      */
     public function up()
     {
-        if (! Schema::hasTable('kits_models')) {
+		if (!Schema::hasTable('kits_models')) {
             Schema::create('kits_models', function ($table) {
                 $table->increments('id');
-                $table->integer('kit_id')->nullable()->default(null);
-                $table->integer('model_id')->nullable()->default(null);
+				$table->integer('kit_id')->nullable()->default(NULL); 
+				$table->integer('model_id')->nullable()->default(NULL);    
                 $table->integer('quantity')->default(1);
                 $table->timestamps();
             });
         }
-    }
+	}
 
     /**
      * Reverse the migrations.
@@ -30,8 +32,9 @@ class AddKitsModelsTable extends Migration
      */
     public function down()
     {
-        if (Schema::hasTable('kits_models')) {
-            Schema::drop('kits_models');
+		if (Schema::hasTable('kits_models')) {
+           Schema::drop('kits_models');
         }
     }
+
 }

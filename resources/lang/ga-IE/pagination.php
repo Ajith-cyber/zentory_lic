@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -15,6 +15,6 @@ return [
 
     'previous' => '&laquo; Roimhe Seo',
 
-    'next' => 'Ar Aghaidh &raquo;',
+    'next'     => 'Ar Aghaidh &raquo;',
 
-];
+);

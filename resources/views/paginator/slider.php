@@ -1,8 +1,5 @@
 <?php
-
-use Illuminate\Pagination\BootstrapPresenter;
-
-    $presenter = new BootstrapPresenter($paginator);
+    $presenter = new Illuminate\Pagination\BootstrapPresenter($paginator);
 ?>
 
 <div class="pagination">

@@ -25,6 +25,7 @@ class ConsumableUpdateTest extends TestCase
 
         $consumable->refresh();
         $this->assertEquals('Test Consumable', $consumable->name, 'Name was not updated');
+
     }
 
     public function testCannotUpdateConsumableViaPatchWithInvalidCategoryType()
@@ -42,8 +43,10 @@ class ConsumableUpdateTest extends TestCase
             ->assertStatus(200)
             ->json();
 
-        $consumable->refresh();
+        $category->refresh();
         $this->assertNotEquals('Test Consumable', $consumable->name, 'Name was not updated');
         $this->assertNotEquals('consumable', $consumable->category_id, 'Category was not updated');
+
     }
+
 }

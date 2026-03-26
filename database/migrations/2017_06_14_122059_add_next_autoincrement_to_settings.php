@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Asset;
-use App\Models\Setting;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -20,13 +19,13 @@ class AddNextAutoincrementToSettings extends Migration
             $next = 1;
         }
 
-        Schema::table('settings', function (Blueprint $table) {
+        Schema::table('settings', function (Blueprint $table) use ($next) {
             $table->bigInteger('next_auto_tag_base')->default('1');
         });
 
-        // \Log::debug('Setting '.$next.' as default auto-increment');
+        //\Log::debug('Setting '.$next.' as default auto-increment');
 
-        if ($settings = Setting::first()) {
+        if ($settings = App\Models\Setting::first()) {
             $settings->next_auto_tag_base = $next;
             $settings->save();
         }

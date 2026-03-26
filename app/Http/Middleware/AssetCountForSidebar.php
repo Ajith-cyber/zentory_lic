@@ -3,17 +3,16 @@
 namespace App\Http\Middleware;
 
 use App\Models\Asset;
-use App\Models\Setting;
 use Closure;
-use Illuminate\Http\Request;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Log;
-
 class AssetCountForSidebar
 {
     /**
      * Handle an incoming request.
      *
-     * @param  Request  $request
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
      * @return mixed
      */
     public function handle($request, Closure $next)

@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'A fogyóeszköz neve',
-];
+return array(
+    'title'      				=> 'A fogyóeszköz neve',
+);

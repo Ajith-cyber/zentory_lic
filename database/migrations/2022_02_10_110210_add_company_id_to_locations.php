@@ -32,3 +32,4 @@ class AddCompanyIdToLocations extends Migration
         });
     }
 }
+

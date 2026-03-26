@@ -3,15 +3,14 @@
 namespace App\Http\Controllers\Components;
 
 use App\Events\CheckoutableCheckedIn;
+use App\Events\ComponentCheckedIn;
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Models\Asset;
 use App\Models\Component;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -21,13 +20,11 @@ class ComponentCheckinController extends Controller
      * Returns a view that allows the checkin of a component from an asset.
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @see ComponentCheckinController::store() method that stores the data.
      * @since [v4.1.4]
-     *
-     * @return View
-     *
-     * @throws AuthorizationException
+     * @param $component_asset_id
+     * @return \Illuminate\Contracts\View\View
+     * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function create($component_asset_id)
     {
@@ -53,13 +50,12 @@ class ComponentCheckinController extends Controller
      * Validate and store checkin data.
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @see ComponentCheckinController::create() method that returns the form.
      * @since [v4.1.4]
-     *
-     * @return RedirectResponse
-     *
-     * @throws AuthorizationException
+     * @param Request $request
+     * @param $component_asset_id
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function store(Request $request, $component_asset_id, $backto = null)
     {

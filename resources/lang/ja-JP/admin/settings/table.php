@@ -1,6 +1,6 @@
 <?php
 
-return [
-    'created' => '作成済み',
+return array(
+    'created'   => '作成済み',
     'size' => 'サイズ',
-];
+);

@@ -1,6 +1,6 @@
 <?php
 
-return [
-    'created' => '생성일',
+return array(
+    'created'   => '생성일',
     'size' => '크기',
-];
+);

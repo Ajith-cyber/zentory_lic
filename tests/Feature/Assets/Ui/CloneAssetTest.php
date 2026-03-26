@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class CloneAssetTest extends TestCase
 {
-    public function testPermissionRequiredToCloneAsset()
+    public function testPermissionRequiredToCreateAssetModel()
     {
         $asset = Asset::factory()->create();
         $this->actingAs(User::factory()->create())

@@ -28,11 +28,11 @@ class UpdateManufacturersTest extends TestCase
 
     public function testUserCanEditManufacturers()
     {
-        $manufacturer = Manufacturer::factory()->create(['name' => 'Test Manufacturer']);
+        $department = Manufacturer::factory()->create(['name' => 'Test Manufacturer']);
         $this->assertTrue(Manufacturer::where('name', 'Test Manufacturer')->exists());
 
         $response = $this->actingAs(User::factory()->superuser()->create())
-            ->put(route('manufacturers.update', ['manufacturer' => $manufacturer]), [
+            ->put(route('manufacturers.update', ['manufacturer' => $department]), [
                 'name' => 'Test Manufacturer Edited',
                 'notes' => 'Test Note Edited',
             ])

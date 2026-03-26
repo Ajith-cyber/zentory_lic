@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'ឈ្មោះសមាសធាតុ',
-];
+return array(
+    'title'      				=> 'ឈ្មោះសមាសធាតុ',
+);

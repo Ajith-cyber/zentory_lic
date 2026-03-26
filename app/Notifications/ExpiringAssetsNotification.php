@@ -11,11 +11,15 @@ use Symfony\Component\Mime\Email;
 class ExpiringAssetsNotification extends Notification
 {
     use Queueable;
-
+    /**
+     * @var
+     */
     private $params;
 
     /**
      * Create a new notification instance.
+     *
+     * @param $params
      */
     public function __construct($params, $threshold)
     {
@@ -40,14 +44,14 @@ class ExpiringAssetsNotification extends Notification
      * Get the mail representation of the notification.
      *
      * @param  mixed  $asset
-     * @return MailMessage
+     * @return \Illuminate\Notifications\Messages\MailMessage
      */
     public function toMail()
     {
         $message = (new MailMessage)->markdown('notifications.markdown.report-expiring-assets',
             [
-                'assets' => $this->assets,
-                'threshold' => $this->threshold,
+                'assets'  => $this->assets,
+                'threshold'  => $this->threshold,
             ])
             ->subject('⏰'.trans('mail.Expiring_Assets_Report'))
             ->withSymfonyMessage(function (Email $message) {

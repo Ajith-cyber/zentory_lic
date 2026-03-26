@@ -1,37 +1,38 @@
 <?php
 
-return [
+return array(
 
     'does_not_exist' => 'Komponent neexistuje.',
 
-    'create' => [
-        'error' => 'Komponent sa nepodarilo pridať, skúste znovu.',
-        'success' => 'Komponent bol úspešne pridaný.',
-    ],
+    'create' => array(
+        'error'   => 'Komponent sa nepodarilo pridať, skúste znovu.',
+        'success' => 'Komponent bol úspešne pridaný.'
+    ),
 
-    'update' => [
-        'error' => 'Komponent sa nepodarilo upraviť, skúste znovu',
-        'success' => 'Komponent bol úspešne upravený.',
-    ],
+    'update' => array(
+        'error'   => 'Komponent sa nepodarilo upraviť, skúste znovu',
+        'success' => 'Komponent bol úspešne upravený.'
+    ),
 
-    'delete' => [
-        'confirm' => 'Ste si istý, že chcete zmazať tento komponent?',
-        'error' => 'Nastal problém pri mazani komponentu. Prosím skúste znovu.',
+    'delete' => array(
+        'confirm'   => 'Ste si istý, že chcete zmazať tento komponent?',
+        'error'   => 'Nastal problém pri mazani komponentu. Prosím skúste znovu.',
         'success' => 'Komponent bol úspešne zmazaný.',
-        'error_qty' => 'Niektoré komponenty tohto typu sú stále odovzdané. Prosím prevezmite ich a skúste to znova.',
-    ],
+        'error_qty'   => 'Niektoré komponenty tohto typu sú stále odovzdané. Prosím prevezmite ich a skúste to znova.',
+    ),
 
-    'checkout' => [
-        'error' => 'Komponent nebol priradený, prosím skúste znovu',
-        'success' => 'Komponent bol úspešne priradený.',
+     'checkout' => array(
+        'error'   		=> 'Komponent nebol priradený, prosím skúste znovu',
+        'success' 		=> 'Komponent bol úspešne priradený.',
         'user_does_not_exist' => 'Tento užívateľ nie je platný. Prosím skúste znovu.',
-        'unavailable' => 'Nedostatok komponentov: :remaining skladom, :requested vyžiadaných ',
-    ],
+        'unavailable'      => 'Nedostatok komponentov: :remaining skladom, :requested vyžiadaných ',
+    ),
 
-    'checkin' => [
-        'error' => 'Komponent nebol prevzatý, skúste znovu',
-        'success' => 'Komponent bol úspešne prevzatý.',
-        'user_does_not_exist' => 'Tento užívateľ nie je platný. Prosím skúste znovu.',
-    ],
+    'checkin' => array(
+        'error'   		=> 'Komponent nebol prevzatý, skúste znovu',
+        'success' 		=> 'Komponent bol úspešne prevzatý.',
+        'user_does_not_exist' => 'Tento užívateľ nie je platný. Prosím skúste znovu.'
+    )
 
-];
+
+);

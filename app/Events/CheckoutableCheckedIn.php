@@ -11,15 +11,10 @@ class CheckoutableCheckedIn
     use Dispatchable, SerializesModels;
 
     public $checkoutable;
-
     public $checkedOutTo;
-
     public $checkedInBy;
-
     public $note;
-
     public $action_date; // Date setted in the hardware.checkin view at the checkin_at input, for the action log
-
     public $originalValues;
 
     /**

@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'שם מתכלה',
-];
+return array(
+    'title'      				=> 'שם מתכלה',
+);

@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Tên vật tư phụ',
-];
+return array(
+    'title'      				=> 'Tên vật tư phụ',
+);

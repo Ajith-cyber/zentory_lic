@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Όνομα στοιχείου',
-];
+return array(
+    'title'      				=> 'Όνομα στοιχείου',
+);

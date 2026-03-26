@@ -1,6 +1,6 @@
 <?php
 
-return [
-    'created' => 'Үүсгэсэн',
+return array(
+    'created'   => 'Үүсгэсэн',
     'size' => 'Size',
-];
+);

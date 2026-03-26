@@ -1,59 +1,64 @@
 <?php
 
-return [
+return array(
 
-    'field' => [
-        'invalid' => 'Šis lauks neeksistē.',
-        'already_added' => 'Lauks jau ir pievienots',
-        'none_selected' => 'No field selected',
+    'field' => array(
+        'invalid'   => 'Šis lauks neeksistē.',
+        'already_added'   => 'Lauks jau ir pievienots',
+        'none_selected'   => 'No field selected',
 
-        'create' => [
-            'error' => 'Lauks nav izveidots, lūdzu, mēģiniet vēlreiz.',
+        'create' => array(
+            'error'   => 'Lauks nav izveidots, lūdzu, mēģiniet vēlreiz.',
             'success' => 'Lauks veiksmīgi izveidots.',
-            'assoc_success' => 'Lauks veiksmīgi pievienots lauka laukam.',
-        ],
+            'assoc_success' => 'Lauks veiksmīgi pievienots lauka laukam.'
+        ),
 
-        'update' => [
-            'error' => 'Lauks nav atjaunināts, lūdzu, mēģiniet vēlreiz',
-            'success' => 'Lauks ir veiksmīgi atjaunināts.',
-        ],
+        'update' => array(
+            'error'   => 'Lauks nav atjaunināts, lūdzu, mēģiniet vēlreiz',
+            'success' => 'Lauks ir veiksmīgi atjaunināts.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Vai tiešām vēlaties dzēst šo lauku?',
-            'error' => 'Radās problēma, dzēšot lauku. Lūdzu mēģiniet vēlreiz.',
+        'delete' => array(
+            'confirm'   	=> 'Vai tiešām vēlaties dzēst šo lauku?',
+            'error'   => 'Radās problēma, dzēšot lauku. Lūdzu mēģiniet vēlreiz.',
             'success' => 'Lauks bija veiksmīgi dzēsts.',
-            'in_use' => 'Lauks joprojām tiek izmantots.',
-        ],
+            'in_use'   => 'Lauks joprojām tiek izmantots.',
+        )
 
-    ],
+    ),
 
-    'fieldset' => [
+    'fieldset' => array(
 
         'does_not_exist' => 'Fieldset nepastāv',
 
-        'create' => [
-            'error' => 'Fieldset nav izveidots, lūdzu, mēģiniet vēlreiz.',
-            'success' => 'Fieldset izveidota veiksmīgi.',
-        ],
+        'create' => array(
+            'error'   => 'Fieldset nav izveidots, lūdzu, mēģiniet vēlreiz.',
+            'success' => 'Fieldset izveidota veiksmīgi.'
+        ),
 
-        'update' => [
-            'error' => 'Fieldset nebija atjaunināts, lūdzu, mēģiniet vēlreiz',
-            'success' => 'Fieldset tika veiksmīgi atjaunināta.',
-        ],
+        'update' => array(
+            'error'   => 'Fieldset nebija atjaunināts, lūdzu, mēģiniet vēlreiz',
+            'success' => 'Fieldset tika veiksmīgi atjaunināta.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Vai tiešām vēlaties dzēst šo lauka iestatījumu?',
-            'error' => 'Radās problēma, novēršot lauka iestatījumu. Lūdzu mēģiniet vēlreiz.',
+        'delete' => array(
+            'confirm'   	=> 'Vai tiešām vēlaties dzēst šo lauka iestatījumu?',
+            'error'   => 'Radās problēma, novēršot lauka iestatījumu. Lūdzu mēģiniet vēlreiz.',
             'success' => 'Fieldset tika veiksmīgi dzēsts.',
-            'in_use' => 'Fieldset joprojām tiek izmantots.',
-        ],
+            'in_use'   => 'Fieldset joprojām tiek izmantots.',
+        )
 
-    ],
+    ),
 
-    'fieldset_default_value' => [
+    'fieldset_default_value' => array(
 
         'error' => 'Kļūda lauku kopas noklusējuma vērtību validācijā.',
 
-    ],
+    ),
 
-];
+
+
+
+
+
+);

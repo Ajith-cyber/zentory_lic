@@ -5,11 +5,8 @@ namespace App\Models;
 use App\Http\Traits\UniqueUndeletedTrait;
 use App\Models\Traits\CompanyableTrait;
 use App\Models\Traits\Searchable;
-use App\Presenters\DepartmentPresenter;
 use App\Presenters\Presentable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Gate;
 use Watson\Validating\ValidatingTrait;
 
@@ -27,24 +24,25 @@ class Department extends SnipeModel
      */
     protected $injectUniqueIdentifier = true;
 
-    protected $presenter = DepartmentPresenter::class;
+    protected $presenter = \App\Presenters\DepartmentPresenter::class;
 
-    use Presentable, UniqueUndeletedTrait, ValidatingTrait;
+
+    use ValidatingTrait, UniqueUndeletedTrait, Presentable;
 
     protected $casts = [
-        'manager_id' => 'integer',
-        'location_id' => 'integer',
-        'company_id' => 'integer',
+        'manager_id'   => 'integer',
+        'location_id'  => 'integer',
+        'company_id'   => 'integer',
     ];
 
     protected $rules = [
-        'name' => 'required|max:255|is_unique_across_company_and_location:departments,name',
+        'name'        => 'required|max:255|is_unique_across_company_and_location:departments,name',
         'location_id' => 'numeric|nullable|exists:locations,id',
-        'company_id' => 'numeric|nullable|exists:companies,id',
-        'manager_id' => 'numeric|nullable|exists:users,id',
-        'phone' => 'string|max:255|nullable',
-        'fax' => 'string|max:255|nullable',
-        'notes' => 'string|max:255|nullable',
+        'company_id'  => 'numeric|nullable|exists:companies,id',
+        'manager_id'  => 'numeric|nullable|exists:users,id',
+        'phone'       => 'string|max:255|nullable',
+        'fax'         => 'string|max:255|nullable',
+        'notes'       => 'string|max:255|nullable',
     ];
 
     /**
@@ -80,73 +78,68 @@ class Department extends SnipeModel
      */
     protected $searchableRelations = [];
 
+
     public function isDeletable()
     {
         return Gate::allows('delete', $this) && (($this->users_count ?? $this->users()->count()) === 0);
     }
 
+
     /**
      * Establishes the department -> company relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v4.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function company()
     {
-        return $this->belongsTo(Company::class, 'company_id');
+        return $this->belongsTo(\App\Models\Company::class, 'company_id');
     }
 
     /**
      * Establishes the department -> users relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v4.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function users()
     {
-        return $this->hasMany(User::class, 'department_id');
+        return $this->hasMany(\App\Models\User::class, 'department_id');
     }
 
     /**
      * Establishes the department -> manager relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v4.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function manager()
     {
-        return $this->belongsTo(User::class, 'manager_id');
+        return $this->belongsTo(\App\Models\User::class, 'manager_id');
     }
 
     /**
      * Establishes the department -> location relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v4.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function location()
     {
-        return $this->belongsTo(Location::class, 'location_id');
+        return $this->belongsTo(\App\Models\Location::class, 'location_id');
     }
 
     /**
      * Query builder scope to order on location name
      *
-     * @param  Builder  $query  Query builder instance
-     * @param  text  $order  Order
-     * @return Builder Modified query builder
+     * @param \Illuminate\Database\Query\Builder $query Query builder instance
+     * @param text                               $order Order
+     *
+     * @return \Illuminate\Database\Query\Builder          Modified query builder
      */
     public function scopeOrderLocation($query, $order)
     {
@@ -156,9 +149,10 @@ class Department extends SnipeModel
     /**
      * Query builder scope to order on manager name
      *
-     * @param  Builder  $query  Query builder instance
-     * @param  text  $order  Order
-     * @return Builder Modified query builder
+     * @param \Illuminate\Database\Query\Builder $query Query builder instance
+     * @param text                               $order Order
+     *
+     * @return \Illuminate\Database\Query\Builder          Modified query builder
      */
     public function scopeOrderManager($query, $order)
     {
@@ -168,9 +162,10 @@ class Department extends SnipeModel
     /**
      * Query builder scope to order on company
      *
-     * @param  Builder  $query  Query builder instance
-     * @param  text  $order  Order
-     * @return Builder Modified query builder
+     * @param \Illuminate\Database\Query\Builder $query Query builder instance
+     * @param text                               $order Order
+     *
+     * @return \Illuminate\Database\Query\Builder          Modified query builder
      */
     public function scopeOrderCompany($query, $order)
     {

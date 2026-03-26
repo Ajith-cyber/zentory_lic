@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Verbruikbare Naam',
-];
+return array(
+    'title'      				=> 'Verbruikbare Naam',
+);

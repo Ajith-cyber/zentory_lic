@@ -52,12 +52,20 @@ Route::group(['prefix' => 'users', 'middleware' => ['auth']], function () {
     )->name('users.clone.store')->withTrashed();
 
     Route::post(
-        '{user}/restore',
+        '{userId}/restore',
         [
             Users\UsersController::class, 
             'getRestore'
         ]
-    )->name('users.restore.store')->withTrashed();
+    )->name('users.restore.store');
+
+    Route::get(
+        '{userId}/unsuspend',
+        [
+            Users\UsersController::class, 
+            'getUnsuspend'
+        ]
+    )->name('unsuspend/user');
 
     Route::post(
         '{userId}/password',

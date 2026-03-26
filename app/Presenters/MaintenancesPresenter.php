@@ -9,7 +9,6 @@ class MaintenancesPresenter extends Presenter
 {
     /**
      * Json Column Layout for bootstrap table
-     *
      * @return string
      */
     public static function dataTableLayout()
@@ -82,21 +81,6 @@ class MaintenancesPresenter extends Presenter
                 'visible' => false,
                 'formatter' => 'modelsLinkObjFormatter',
             ], [
-                'field' => 'model.model_number',
-                'searchable' => true,
-                'sortable' => true,
-                'switchable' => true,
-                'title' => trans('general.model_no'),
-                'visible' => true,
-            ],[
-                'field' => 'assigned_to',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('admin/hardware/form.checkedout_to'),
-                'visible' => true,
-                'formatter' => 'polymorphicItemFormatter',
-            ],
-            [
                 'field' => 'supplier',
                 'searchable' => true,
                 'sortable' => true,
@@ -143,7 +127,7 @@ class MaintenancesPresenter extends Presenter
                 'searchable' => true,
                 'sortable' => true,
                 'title' => trans('admin/maintenances/table.is_warranty'),
-                'formatter' => 'trueFalseFormatter',
+                'formatter' => 'trueFalseFormatter'
             ], [
                 'field' => 'cost',
                 'searchable' => true,
@@ -173,7 +157,7 @@ class MaintenancesPresenter extends Presenter
                 'title' => trans('general.updated_at'),
                 'visible' => false,
                 'formatter' => 'dateDisplayFormatter',
-            ], [
+            ],[
                 'field' => 'actions',
                 'searchable' => false,
                 'sortable' => false,

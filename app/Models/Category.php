@@ -2,18 +2,15 @@
 
 namespace App\Models;
 
-use App\Helpers\Helper;
 use App\Http\Traits\TwoColumnUniqueUndeletedTrait;
 use App\Models\Traits\Searchable;
-use App\Presenters\CategoryPresenter;
 use App\Presenters\Presentable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Str;
 use Watson\Validating\ValidatingTrait;
+use App\Helpers\Helper;
+use Illuminate\Support\Str;
 
 /**
  * Model for Categories. Categories are a higher-level group
@@ -27,18 +24,16 @@ class Category extends SnipeModel
 {
     use HasFactory;
 
-    protected $presenter = CategoryPresenter::class;
-
+    protected $presenter = \App\Presenters\CategoryPresenter::class;
     use Presentable;
     use SoftDeletes;
 
     protected $table = 'categories';
-
     protected $hidden = ['created_by', 'deleted_at'];
 
     protected $casts = [
         'alert_on_response' => 'boolean',
-        'created_by' => 'integer',
+        'created_by'      => 'integer',
     ];
 
     /**
@@ -46,10 +41,10 @@ class Category extends SnipeModel
      */
     public $rules = [
         'created_by' => 'numeric|nullable',
-        'name' => 'required|min:1|max:255|two_column_unique_undeleted:category_type',
-        'require_acceptance' => 'boolean',
-        'use_default_eula' => 'boolean',
-        'category_type' => 'required|in:asset,accessory,consumable,component,license',
+        'name'   => 'required|min:1|max:255|two_column_unique_undeleted:category_type',
+        'require_acceptance'   => 'boolean',
+        'use_default_eula'   => 'boolean',
+        'category_type'   => 'required|in:asset,accessory,consumable,component,license',
     ];
 
     /**
@@ -60,9 +55,9 @@ class Category extends SnipeModel
      * @var bool
      */
     protected $injectUniqueIdentifier = true;
-
-    use TwoColumnUniqueUndeletedTrait;
     use ValidatingTrait;
+    use TwoColumnUniqueUndeletedTrait;
+
 
     /**
      * The attributes that are mass assignable.
@@ -102,9 +97,7 @@ class Category extends SnipeModel
      * Checks if category can be deleted
      *
      * @author [Dan Meltzer] [<dmeltzer.devel@gmail.com>]
-     *
      * @since  [v5.0]
-     *
      * @return bool
      */
     public function isDeletable()
@@ -127,56 +120,48 @@ class Category extends SnipeModel
      * Establishes the category -> accessories relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v2.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function accessories()
     {
-        return $this->hasMany(Accessory::class);
+        return $this->hasMany(\App\Models\Accessory::class);
     }
 
     /**
      * Establishes the category -> licenses relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v4.3]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function licenses()
     {
-        return $this->hasMany(License::class);
+        return $this->hasMany(\App\Models\License::class);
     }
 
     /**
      * Establishes the category -> consumables relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v3.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function consumables()
     {
-        return $this->hasMany(Consumable::class);
+        return $this->hasMany(\App\Models\Consumable::class);
     }
 
     /**
      * Establishes the category -> consumables relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v3.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function components()
     {
-        return $this->hasMany(Component::class);
+        return $this->hasMany(\App\Models\Component::class);
     }
 
     /**
@@ -186,9 +171,7 @@ class Category extends SnipeModel
      * It should only be used in a single category context.
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v2.0]
-     *
      * @return int
      */
     public function itemCount()
@@ -199,18 +182,18 @@ class Category extends SnipeModel
         }
 
         switch ($this->category_type) {
-            case 'asset':
-                return $this->assets->count();
-            case 'accessory':
-                return $this->accessories->count();
-            case 'component':
-                return $this->components->count();
-            case 'consumable':
-                return $this->consumables->count();
-            case 'license':
-                return $this->licenses->count();
-            default:
-                return 0;
+        case 'asset':
+            return $this->assets->count();
+        case 'accessory':
+            return $this->accessories->count();
+        case 'component':
+            return $this->components->count();
+        case 'consumable':
+            return $this->consumables->count();
+        case 'license':
+            return $this->licenses->count();
+        default:
+            return 0;
         }
 
     }
@@ -219,14 +202,12 @@ class Category extends SnipeModel
      * Establishes the category -> assets relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v2.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function assets()
     {
-        return $this->hasManyThrough(Asset::class, AssetModel::class, 'category_id', 'model_id');
+        return $this->hasManyThrough(Asset::class, \App\Models\AssetModel::class, 'category_id', 'model_id');
     }
 
     /**
@@ -238,34 +219,30 @@ class Category extends SnipeModel
      * by their category.
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v6.1.0]
-     * @see    Asset::scopeAssetsForShow()
-     *
-     * @return Relation
+     * @see    \App\Models\Asset::scopeAssetsForShow()
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function showableAssets()
     {
-        return $this->hasManyThrough(Asset::class, AssetModel::class, 'category_id', 'model_id')->AssetsForShow();
+        return $this->hasManyThrough(Asset::class, \App\Models\AssetModel::class, 'category_id', 'model_id')->AssetsForShow();
     }
 
     /**
      * Establishes the category -> models relationship
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v2.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function models()
     {
-        return $this->hasMany(AssetModel::class, 'category_id');
+        return $this->hasMany(\App\Models\AssetModel::class, 'category_id');
     }
 
     public function adminuser()
     {
-        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+        return $this->belongsTo(\App\Models\User::class, 'created_by')->withTrashed();
     }
 
     /**
@@ -273,9 +250,7 @@ class Category extends SnipeModel
      * checks for a settings level EULA
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v2.0]
-     *
      * @return string | null
      */
     public function getEula()
@@ -302,6 +277,7 @@ class Category extends SnipeModel
      *
      * This will also correctly parse a 1/0 if "true"/"false" is passed.
      *
+     * @param  $value
      * @return void
      */
     public function setCheckinEmailAttribute($value)
@@ -318,9 +294,10 @@ class Category extends SnipeModel
     /**
      * Query builder scope to search on text filters for complex Bootstrap Tables API
      *
-     * @param  Builder  $query  Query builder instance
-     * @param  text  $filter  JSON array of search keys and terms
-     * @return Builder Modified query builder
+     * @param \Illuminate\Database\Query\Builder $query  Query builder instance
+     * @param text                               $filter JSON array of search keys and terms
+     *
+     * @return \Illuminate\Database\Query\Builder          Modified query builder
      */
     public function scopeByFilter($query, $filter)
     {
@@ -329,14 +306,15 @@ class Category extends SnipeModel
                 foreach ($filter as $fieldname => $search_val) {
 
                     if ($fieldname == 'name') {
-                        $query->where('categories.name', 'LIKE', '%'.$search_val.'%');
+                        $query->where('categories.name', 'LIKE', '%' . $search_val . '%');
                     }
 
                     if ($fieldname == 'category_type') {
-                        $query->where('categories.category_type', 'LIKE', '%'.$search_val.'%');
+                        $query->where('categories.category_type', 'LIKE', '%' . $search_val . '%');
                     }
 
                 }
+
 
             }
         );
@@ -347,8 +325,8 @@ class Category extends SnipeModel
      *
      * @author Vincent Sposato <vincent.sposato@gmail.com>
      *
-     * @param  Builder  $query  Query builder instance
-     * @return Builder Modified query builder
+     * @param  \Illuminate\Database\Query\Builder $query Query builder instance
+     * @return \Illuminate\Database\Query\Builder          Modified query builder
      */
     public function scopeRequiresAcceptance($query)
     {

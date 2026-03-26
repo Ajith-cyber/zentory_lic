@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -17,4 +17,4 @@ return [
     'password' => 'Unešena lozinka nije ispravna.',
     'throttle' => 'Previše pokušaja prijave. Pokušajte ponovo za :minutes minuta.',
 
-];
+);

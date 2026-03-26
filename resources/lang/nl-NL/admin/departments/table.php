@@ -1,11 +1,11 @@
 <?php
 
-return [
+return array(
 
-    'id' => 'ID',
-    'name' => 'Afdelingsnaam',
-    'manager' => 'Manager',
-    'location' => 'Locatie',
-    'create' => 'Afdeling aanmaken',
-    'update' => 'Afdeling bijwerken',
-];
+    'id'                        => 'ID',
+    'name'                      => 'Afdelingsnaam',
+    'manager'                   => 'Manager',
+    'location'                  => 'Locatie',
+    'create'                    => 'Afdeling aanmaken',
+    'update'                    => 'Afdeling bijwerken',
+    );

@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Боломжийн нэр',
-];
+return array(
+    'title'      				=> 'Боломжийн нэр',
+);

@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -15,6 +15,6 @@ return [
 
     'previous' => '&laquo; Mua',
 
-    'next' => 'Tuhinga o mua &raquo;',
+    'next'     => 'Tuhinga o mua &raquo;',
 
-];
+);

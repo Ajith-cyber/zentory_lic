@@ -1,6 +1,6 @@
 <?php
 
-return [
-    'created' => 'Loodud',
+return array(
+    'created'   => 'Loodud',
     'size' => 'Size',
-];
+);

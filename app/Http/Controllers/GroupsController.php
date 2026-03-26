@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Helpers\Helper;
 use App\Models\Group;
-use App\Models\User;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use \Illuminate\Contracts\View\View;
+use \App\Models\User;
 
 /**
  * This controller handles all actions related to User Groups for
@@ -22,7 +22,6 @@ class GroupsController extends Controller
      * the content for the user group listing, which is generated in getDatatable.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::getDatatable() method that generates the JSON response
      * @since [v1.0]
      */
@@ -35,11 +34,10 @@ class GroupsController extends Controller
      * Returns a view that displays a form to create a new User Group.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::postCreate()
      * @since [v1.0]
      */
-    public function create(Request $request): View
+    public function create(Request $request) : View
     {
         $group = new Group;
         // Get all the available permissions
@@ -70,14 +68,13 @@ class GroupsController extends Controller
      * Validates and stores the new User Group data.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::getCreate()
      * @since [v1.0]
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request) : RedirectResponse
     {
         // create a new group instance
-        $group = new Group;
+        $group = new Group();
         $group->name = $request->input('name');
 
         if ($request->filled('permission')) {
@@ -93,10 +90,9 @@ class GroupsController extends Controller
         if ($group->save()) {
 
             if ($request->filled('users_to_sync')) {
-                $associated_users = explode(',', $request->input('users_to_sync'));
+                $associated_users = explode(',',$request->input('users_to_sync'));
                 $group->users()->sync($associated_users);
             }
-
             return redirect()->route('groups.index')->with('success', trans('admin/groups/message.success.create'));
         }
 
@@ -107,19 +103,16 @@ class GroupsController extends Controller
      * Returns a view that presents a form to edit a User Group.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::postEdit()
-     *
-     * @param  int  $id
-     *
+     * @param int $id
      * @since [v1.0]
      */
-    public function edit(Group $group): View|RedirectResponse
+    public function edit(Group $group) : View | RedirectResponse
     {
         $permissions = config('permissions');
         $groupPermissions = $group->decodePermissions();
 
-        if ((! is_array($groupPermissions)) || (! $groupPermissions)) {
+        if ((!is_array($groupPermissions)) || (!$groupPermissions)) {
             $groupPermissions = [];
         }
 
@@ -157,14 +150,11 @@ class GroupsController extends Controller
      * Validates and stores the updated User Group data.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::getEdit()
-     *
-     * @param  int  $id
-     *
+     * @param int $id
      * @since [v1.0]
      */
-    public function update(Request $request, Group $group): RedirectResponse
+    public function update(Request $request, Group $group) : RedirectResponse
     {
         $group->name = $request->input('name');
 
@@ -176,11 +166,12 @@ class GroupsController extends Controller
 
         $group->notes = $request->input('notes');
 
+
         if (! config('app.lock_passwords')) {
             if ($group->save()) {
 
                 if ($request->has('users_to_sync')) {
-                    $associated_users = explode(',', $request->input('users_to_sync'));
+                    $associated_users = explode(',',$request->input('users_to_sync'));
                     $group->users()->sync($associated_users);
                 }
 
@@ -197,21 +188,17 @@ class GroupsController extends Controller
      * Validates and deletes the User Group.
      *
      * @author [A. Gianotto] [<snipe@snipe.net]
-     *
      * @see GroupsController::getEdit()
-     *
-     * @param  int  $id
-     *
+     * @param int $id
      * @since [v1.0]
      */
-    public function destroy($id): RedirectResponse
+    public function destroy($id) : RedirectResponse
     {
         if (! config('app.lock_passwords')) {
             if (! $group = Group::find($id)) {
                 return redirect()->route('groups.index')->with('error', trans('admin/groups/message.group_not_found', ['id' => $id]));
             }
             $group->delete();
-
             return redirect()->route('groups.index')->with('success', trans('admin/groups/message.success.delete'));
         }
 
@@ -223,13 +210,11 @@ class GroupsController extends Controller
      * the content for the group detail page.
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
-     * @param  $id
-     *
+     * @param $id
      * @since [v4.0.11]
      */
-    public function show(Group $group): View|RedirectResponse
+    public function show(Group $group) : View | RedirectResponse
     {
-        return view('groups/view', compact('group'));
+      return view('groups/view', compact('group'));
     }
 }

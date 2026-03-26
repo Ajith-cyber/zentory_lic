@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Eksploatacinės medžiagos pavadinimas',
-];
+return array(
+    'title'      				=> 'Eksploatacinės medžiagos pavadinimas',
+);

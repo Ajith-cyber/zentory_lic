@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -21,30 +21,30 @@ return [
         'sunday' => 'Sonntag',
         'monday' => 'Montag',
         'tuesday' => 'Dienstag',
-        'wednesday' => 'Mittwoch',
-        'thursday' => 'Donnerstag',
-        'friday' => 'Freitag',
-        'saturday' => 'Samstag',
-    ],
+        'wednesday' =>  'Mittwoch',
+        'thursday' =>  'Donnerstag',
+        'friday' =>  'Freitag',
+        'saturday' =>  'Samstag',
+        ],
 
     'short_days' => [
         'sunday' => 'Son',
         'monday' => 'Mon',
         'tuesday' => 'Die',
-        'wednesday' => 'Mit',
-        'thursday' => 'Don',
-        'friday' => 'Fre',
-        'saturday' => 'Sam',
+        'wednesday' =>  'Mit',
+        'thursday' =>  'Don',
+        'friday' =>  'Fre',
+        'saturday' =>  'Sam',
     ],
 
     'min_days' => [
         'sunday' => 'So',
         'monday' => 'Mo',
         'tuesday' => 'Di',
-        'wednesday' => 'Mi',
-        'thursday' => 'Do',
-        'friday' => 'Fr',
-        'saturday' => 'Sa',
+        'wednesday' =>  'Mi',
+        'thursday' =>  'Do',
+        'friday' =>  'Fr',
+        'saturday' =>  'Sa',
     ],
 
     'months' => [
@@ -77,4 +77,4 @@ return [
         'december' => 'Dez',
     ],
 
-];
+);

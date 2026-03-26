@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -15,6 +15,6 @@ return [
 
     'previous' => '&laquo; Anterior',
 
-    'next' => 'Urmatorul &raquo;',
+    'next'     => 'Urmatorul &raquo;',
 
-];
+);

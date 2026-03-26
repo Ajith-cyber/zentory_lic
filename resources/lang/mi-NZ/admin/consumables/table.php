@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Ingoa Whakamahia',
-];
+return array(
+    'title'      				=> 'Ingoa Whakamahia',
+);

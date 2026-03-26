@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Heiti rekstrarvöru',
-];
+return array(
+    'title'      				=> 'Heiti rekstrarvöru',
+);

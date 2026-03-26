@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Nazwa materiału eksploatacyjnego',
-];
+return array(
+    'title'      				=> 'Nazwa materiału eksploatacyjnego',
+);

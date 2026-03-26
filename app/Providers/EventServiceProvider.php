@@ -3,10 +3,7 @@
 namespace App\Providers;
 
 use App\Listeners\CheckoutableListener;
-use App\Listeners\CheckoutablesCheckedOutInBulkListener;
-use App\Listeners\LogFailedLogin;
 use App\Listeners\LogListener;
-use App\Listeners\LogSuccessfulLogin;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
@@ -18,11 +15,11 @@ class EventServiceProvider extends ServiceProvider
      */
     protected $listen = [
         'Illuminate\Auth\Events\Login' => [
-            LogSuccessfulLogin::class,
+            \App\Listeners\LogSuccessfulLogin::class,
         ],
 
         'Illuminate\Auth\Events\Failed' => [
-            LogFailedLogin::class,
+            \App\Listeners\LogFailedLogin::class,
         ],
     ];
 
@@ -34,6 +31,5 @@ class EventServiceProvider extends ServiceProvider
     protected $subscribe = [
         LogListener::class,
         CheckoutableListener::class,
-        CheckoutablesCheckedOutInBulkListener::class,
     ];
 }

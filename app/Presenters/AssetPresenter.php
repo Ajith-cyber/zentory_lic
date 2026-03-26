@@ -3,7 +3,6 @@
 namespace App\Presenters;
 
 use App\Models\CustomField;
-use App\Models\Setting;
 use Carbon\CarbonImmutable;
 use DateTime;
 
@@ -14,7 +13,6 @@ class AssetPresenter extends Presenter
 {
     /**
      * Json Column Layout for bootstrap table
-     *
      * @return string
      */
     public static function dataTableLayout()
@@ -25,7 +23,6 @@ class AssetPresenter extends Presenter
                 'checkbox' => true,
                 'titleTooltip' => trans('general.select_all_none'),
                 'printIgnore' => true,
-                'class' => 'hidden-print',
             ], [
                 'field' => 'id',
                 'searchable' => false,
@@ -64,7 +61,7 @@ class AssetPresenter extends Presenter
                 'title' => trans('admin/hardware/table.image'),
                 'visible' => true,
                 'formatter' => 'imageFormatter',
-            ], [
+            ],[
                 'field' => 'serial',
                 'searchable' => true,
                 'sortable' => true,
@@ -112,7 +109,7 @@ class AssetPresenter extends Presenter
                 'title' => trans('general.employee_number'),
                 'visible' => false,
                 'formatter' => 'employeeNumFormatter',
-            ], [
+            ],[
                 'field' => 'jobtitle',
                 'searchable' => true,
                 'sortable' => true,
@@ -155,14 +152,14 @@ class AssetPresenter extends Presenter
                 'title' => trans('general.purchase_date'),
                 'formatter' => 'dateDisplayFormatter',
             ],
-            //            [
-            //                'field' => 'first_checkout',
-            //                'searchable' => true,
-            //                'sortable' => true,
-            //                'visible' => false,
-            //                'title' => trans('general.first_checkout'),
-            //                'formatter' => 'dateDisplayFormatter',
-            //            ],
+//            [
+//                'field' => 'first_checkout',
+//                'searchable' => true,
+//                'sortable' => true,
+//                'visible' => false,
+//                'title' => trans('general.first_checkout'),
+//                'formatter' => 'dateDisplayFormatter',
+//            ],
             [
                 'field' => 'age',
                 'searchable' => false,
@@ -177,13 +174,13 @@ class AssetPresenter extends Presenter
                 'footerFormatter' => 'sumFormatter',
                 'class' => 'text-right',
             ], [
-                'field' => 'book_value',
-                'searchable' => false,
-                'sortable' => false,
-                'title' => trans('admin/hardware/table.book_value'),
-                'footerFormatter' => 'sumFormatter',
-                'class' => 'text-right',
-            ], [
+                "field" => "book_value",
+                "searchable" => false,
+                "sortable" => false,
+                "title" => trans('admin/hardware/table.book_value'),
+                "footerFormatter" => 'sumFormatter',
+                "class" => "text-right",
+            ],[
                 'field' => 'order_number',
                 'searchable' => true,
                 'sortable' => true,
@@ -345,7 +342,7 @@ class AssetPresenter extends Presenter
                 'sortable' => true,
                 'switchable' => true,
                 'title' => $field->name,
-                'formatter' => 'customFieldsFormatter',
+                'formatter'=> 'customFieldsFormatter',
                 'escape' => true,
                 'class' => ($field->field_encrypted == '1') ? 'css-padlock' : '',
                 'visible' => ($field->show_in_listview == '1') ? true : false,
@@ -361,7 +358,6 @@ class AssetPresenter extends Presenter
             'visible' => true,
             'formatter' => 'hardwareInOutFormatter',
             'printIgnore' => true,
-            'class' => 'hidden-print',
         ];
 
         $layout[] = [
@@ -372,11 +368,11 @@ class AssetPresenter extends Presenter
             'title' => trans('table.actions'),
             'formatter' => 'hardwareActionsFormatter',
             'printIgnore' => true,
-            'class' => 'hidden-print',
         ];
 
         return json_encode($layout);
     }
+
 
     public static function assignedAccessoriesDataTableLayout()
     {
@@ -448,13 +444,12 @@ class AssetPresenter extends Presenter
 
     /**
      * Generate html link to this items name.
-     *
      * @return string
      */
     public function nameUrl()
     {
         if (auth()->user()->can('view', ['\App\Models\Asset', $this])) {
-            return '<a href="'.route('hardware.show', $this->id).'">'.e($this->display_name).'</a>';
+            return (string)link_to_route('hardware.show', e($this->display_name), $this->id);
         } else {
             return e($this->display_name);
         }
@@ -471,7 +466,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Generate img tag to this items image.
-     *
      * @return mixed|string
      */
     public function imageUrl()
@@ -494,7 +488,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Generate img tag to this items image.
-     *
      * @return mixed|string
      */
     public function imageSrc()
@@ -514,7 +507,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Get Displayable Name
-     *
      * @return string
      *
      * @todo this should be factored out - it should be subsumed by fullName (below)
@@ -527,7 +519,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Helper for notification polymorphism.
-     *
      * @return mixed
      */
     public function fullName()
@@ -554,7 +545,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Returns the date this item hits EOL.
-     *
      * @return false|string
      */
     public function eol_date()
@@ -566,7 +556,6 @@ class AssetPresenter extends Presenter
 
     /**
      * How many months until this asset hits EOL.
-     *
      * @return null
      */
     public function months_until_eol()
@@ -586,8 +575,8 @@ class AssetPresenter extends Presenter
 
     /**
      * @return string
-     *                This handles the status label "meta" status of "deployed" if
-     *                it's assigned. Should maybe deprecate.
+     * This handles the status label "meta" status of "deployed" if
+     * it's assigned. Should maybe deprecate.
      */
     public function statusMeta()
     {
@@ -600,8 +589,8 @@ class AssetPresenter extends Presenter
 
     /**
      * @return string
-     *                This handles the status label "meta" status of "deployed" if
-     *                it's assigned. Should maybe deprecate.
+     * This handles the status label "meta" status of "deployed" if
+     * it's assigned. Should maybe deprecate.
      */
     public function statusText()
     {
@@ -614,8 +603,8 @@ class AssetPresenter extends Presenter
 
     /**
      * @return string
-     *                This handles the status label "meta" status of "deployed" if
-     *                it's assigned. Results look like:
+     * This handles the status label "meta" status of "deployed" if
+     * it's assigned. Results look like:
      *
      * (if assigned and the status label is "Ready to Deploy"):
      * (Deployed)
@@ -656,7 +645,6 @@ class AssetPresenter extends Presenter
 
     /**
      * Date the warranty expires.
-     *
      * @return false|string
      */
     public function warranty_expires()
@@ -673,22 +661,19 @@ class AssetPresenter extends Presenter
 
     /**
      * Used to take user created URL and dynamically fill in the needed values per asset
-     *
      * @return string
      */
     public function dynamicUrl($dynamic_url)
     {
-        $url = (str_replace('{LOCALE}', Setting::getSettings()->locale, $dynamic_url));
+        $url = (str_replace('{LOCALE}',\App\Models\Setting::getSettings()->locale, $dynamic_url));
         $url = (str_replace('{SERIAL}', urlencode($this->model->serial), $url));
         $url = (str_replace('{MODEL_NAME}', urlencode($this->model->model->name), $url));
         $url = (str_replace('{MODEL_NUMBER}', urlencode($this->model->model->model_number), $url));
-
         return $url;
     }
 
     /**
      * Url to view this item.
-     *
      * @return string
      */
     public function viewUrl()

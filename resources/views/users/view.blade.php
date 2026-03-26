@@ -1,3 +1,5 @@
+<!-- resources/views/users/view.blade.php  -->
+
 @extends('layouts/default')
 
 {{-- Page title --}}
@@ -876,10 +878,10 @@
               <thead>
                 <tr>
                   <th>{{ trans('general.name') }}</th>
-                  <th>{{ trans('admin/licenses/form.license_key') }}</th>
+                  <!-- <th>{{ trans('admin/licenses/form.license_key') }}</th>
                   <th data-footer-formatter="sumFormatter" data-fieldname="purchase_cost">{{ trans('general.purchase_cost') }}</th>
                   <th>{{ trans('admin/licenses/form.purchase_order') }}</th>
-                  <th>{{ trans('general.order_number') }}</th>
+                  <th>{{ trans('general.order_number') }}</th> -->
                   <th class="col-md-1 hidden-print">{{ trans('general.action') }}</th>
                 </tr>
               </thead>
@@ -889,7 +891,7 @@
                   <td class="col-md-4">
                     {!! $license->present()->nameUrl() !!}
                   </td>
-                  <td class="col-md-4">
+                  <!-- <td class="col-md-4">
                     @can('viewKeys', $license)
                           <code class="single-line"><span class="js-copy-link" data-clipboard-target=".js-copy-key-{{ $license->id }}" aria-hidden="true" data-tooltip="true" data-placement="top" title="{{ trans('general.copy_to_clipboard') }}"><span class="js-copy-key-{{ $license->id }}">{{ $license->serial }}</span></span></code>
                     @else
@@ -904,7 +906,7 @@
                   </td>
                   <td>
                     {{ $license->order_number }}
-                  </td>
+                  </td> -->
                   <td class="hidden-print col-md-2">
                     @can('update', $license)
                       <a href="{{ route('licenses.checkin', $license->pivot->id, ['backto'=>'user']) }}" class="btn bg-purple btn-sm hidden-print">{{ trans('general.checkin') }}</a>

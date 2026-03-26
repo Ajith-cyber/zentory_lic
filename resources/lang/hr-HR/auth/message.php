@@ -1,44 +1,45 @@
 <?php
 
-return [
+return array(
 
     'account_already_exists' => 'Račun s ovom e-porukom već postoji.',
-    'account_not_found' => 'Korisničko ime ili zaporka nisu točni.',
-    'account_not_activated' => 'Ovaj korisnički račun nije aktiviran.',
-    'account_suspended' => 'Ovaj je korisnički račun obustavljen.',
+    'account_not_found'      => 'Korisničko ime ili zaporka nisu točni.',
+    'account_not_activated'  => 'Ovaj korisnički račun nije aktiviran.',
+    'account_suspended'      => 'Ovaj je korisnički račun obustavljen.',
 
-    'two_factor' => [
-        'already_enrolled' => 'Your device is already enrolled.',
-        'success' => 'Uspješno ste se prijavili.',
-        'code_required' => 'Two-factor code is required.',
-        'invalid_code' => 'Two-factor code is invalid.',
+    'two_factor' => array(
+        'already_enrolled'      => 'Your device is already enrolled.',
+        'success'               => 'Uspješno ste se prijavili.',
+        'code_required'         => 'Two-factor code is required.',
+        'invalid_code'          => 'Two-factor code is invalid.',
         'enter_two_factor_code' => 'Please enter your two-factor authentication code.',
-        'please_enroll' => 'Please enroll a device in two-factor authentication.',
-    ],
+        'please_enroll'         => 'Please enroll a device in two-factor authentication.',
+    ),
 
-    'signin' => [
-        'error' => 'Došlo je do problema prilikom pokušaja prijavljivanja, pokušajte ponovo.',
+    'signin' => array(
+        'error'   => 'Došlo je do problema prilikom pokušaja prijavljivanja, pokušajte ponovo.',
         'success' => 'Uspješno ste se prijavili.',
-    ],
+    ),
 
-    'logout' => [
-        'error' => 'There was a problem while trying to log you out, please try again.',
+    'logout' => array(
+        'error'   => 'There was a problem while trying to log you out, please try again.',
         'success' => 'Uspješno ste odjavljeni.',
-    ],
+    ),
 
-    'signup' => [
-        'error' => 'Došlo je do problema prilikom pokušaja izrade računa, pokušajte ponovo.',
+    'signup' => array(
+        'error'   => 'Došlo je do problema prilikom pokušaja izrade računa, pokušajte ponovo.',
         'success' => 'Račun je uspješno izrađen.',
-    ],
+    ),
 
-    'forgot-password' => [
-        'error' => 'Pojavio se problem prilikom pokušaja ponovnog unosa zaporke, pokušajte ponovo.',
+    'forgot-password' => array(
+        'error'   => 'Pojavio se problem prilikom pokušaja ponovnog unosa zaporke, pokušajte ponovo.',
         'success' => 'If that email address exists in our system, a password recovery email has been sent.',
-    ],
+    ),
 
-    'forgot-password-confirm' => [
-        'error' => 'Pokušavao je poništiti zaporku, pokušajte ponovo.',
+    'forgot-password-confirm' => array(
+        'error'   => 'Pokušavao je poništiti zaporku, pokušajte ponovo.',
         'success' => 'Vaša je lozinka uspješno vraćena.',
-    ],
+    ),
 
-];
+
+);

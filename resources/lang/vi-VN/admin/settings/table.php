@@ -1,6 +1,6 @@
 <?php
 
-return [
-    'created' => 'Đã tạo',
+return array(
+    'created'   => 'Đã tạo',
     'size' => 'Kích cỡ',
-];
+);

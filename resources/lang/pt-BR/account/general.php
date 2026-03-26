@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
     'personal_api_keys' => 'Chaves de API pessoal',
     'personal_access_token' => 'Token de acesso pessoal',
     'personal_api_keys_success' => 'Chave de API pessoal: chave criada com sucesso',
@@ -15,4 +15,4 @@ return [
     'no_tokens' => 'Você não criou nenhum token de acesso pessoal.',
     'enable_sounds' => 'Ativar efeitos de som',
     'enable_confetti' => 'Habilitar efeitos de confete',
-];
+);

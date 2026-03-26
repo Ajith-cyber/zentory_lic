@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Forbrugelighedsnavn',
-];
+return array(
+    'title'      				=> 'Forbrugelighedsnavn',
+);

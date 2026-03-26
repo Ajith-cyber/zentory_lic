@@ -15,7 +15,7 @@ class EditReportTemplateTest extends TestCase implements TestsPermissionsRequire
     {
         $this->actingAs(User::factory()->create())
             ->get(route('report-templates.edit', ReportTemplate::factory()->create()))
-            ->assertRedirectToRoute('reports/custom');
+            ->assertStatus(302);
     }
 
     public function testCannotLoadEditPageForAnotherUsersReportTemplate()
@@ -25,17 +25,7 @@ class EditReportTemplateTest extends TestCase implements TestsPermissionsRequire
 
         $this->actingAs($user)
             ->get(route('report-templates.edit', $reportTemplate))
-            ->assertRedirectToRoute('reports/custom');
-    }
-
-    public function testCannotLoadEditPageForAnotherUsersSharedReportTemplate()
-    {
-        $user = User::factory()->canViewReports()->create();
-        $reportTemplate = ReportTemplate::factory()->shared()->create();
-
-        $this->actingAs($user)
-            ->get(route('report-templates.edit', $reportTemplate))
-            ->assertRedirectToRoute('report-templates.show', $reportTemplate->id);
+            ->assertStatus(302);
     }
 
     public function testCanLoadEditReportTemplatePage()

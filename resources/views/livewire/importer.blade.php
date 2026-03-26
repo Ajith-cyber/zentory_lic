@@ -324,9 +324,11 @@
                                                                     </div>
                                                                 </div>
                                                             @endif {{-- end of if ... $typeOfImport --}}
-                                                        </td>
+
+                                                        </div><!-- /div v-show -->                                                    </td>
                                                 </tr>
                                             @endif
+                                            </tr>
                                     @endforeach
                                 </table>
                             </div>

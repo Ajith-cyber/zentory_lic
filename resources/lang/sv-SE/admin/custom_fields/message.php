@@ -1,59 +1,64 @@
 <?php
 
-return [
+return array(
 
-    'field' => [
-        'invalid' => 'Fältet existerar inte.',
-        'already_added' => 'Fältet har redan lagts till',
-        'none_selected' => 'Inget fält valt',
+    'field' => array(
+        'invalid'   => 'Fältet existerar inte.',
+        'already_added'   => 'Fältet har redan lagts till',
+        'none_selected'   => 'Inget fält valt',
 
-        'create' => [
-            'error' => 'Fältet kunde inte skapas. Vänligen försök igen.',
+        'create' => array(
+            'error'   => 'Fältet kunde inte skapas. Vänligen försök igen.',
             'success' => 'Fält skapat.',
-            'assoc_success' => 'Fältet lades till i fältuppsättningen.',
-        ],
+            'assoc_success' => 'Fältet lades till i fältuppsättningen.'
+        ),
 
-        'update' => [
-            'error' => 'Fältet kunde inte uppdateras. Vänligen försök igen.',
-            'success' => 'Fältet uppdaterat.',
-        ],
+        'update' => array(
+            'error'   => 'Fältet kunde inte uppdateras. Vänligen försök igen.',
+            'success' => 'Fältet uppdaterat.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Är du säker på att du vill radera det här fältet?',
-            'error' => 'Kunde inte ta bort fältet. Vänligen försök igen.',
+        'delete' => array(
+            'confirm'   	=> 'Är du säker på att du vill radera det här fältet?',
+            'error'   => 'Kunde inte ta bort fältet. Vänligen försök igen.',
             'success' => 'Fält raderat.',
-            'in_use' => 'Fältet är fortfarande i bruk.',
-        ],
+            'in_use'   => 'Fältet är fortfarande i bruk.',
+        )
 
-    ],
+    ),
 
-    'fieldset' => [
+    'fieldset' => array(
 
         'does_not_exist' => 'Fältuppsättningen existerar inte',
 
-        'create' => [
-            'error' => 'Fältuppsättningen kunde inte skapas. Vänligen försök igen.',
-            'success' => 'Fält skapat.',
-        ],
+        'create' => array(
+            'error'   => 'Fältuppsättningen kunde inte skapas. Vänligen försök igen.',
+            'success' => 'Fält skapat.'
+        ),
 
-        'update' => [
-            'error' => 'Fältuppsättningen kunde inte uppdateras. Vänligen försök igen.',
-            'success' => 'Fält uppdaterat.',
-        ],
+        'update' => array(
+            'error'   => 'Fältuppsättningen kunde inte uppdateras. Vänligen försök igen.',
+            'success' => 'Fält uppdaterat.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Är du säker på att du vill radera det här fältet?',
-            'error' => 'Det gick inte att ta bort fältet. Vänligen försök igen.',
+        'delete' => array(
+            'confirm'   	=> 'Är du säker på att du vill radera det här fältet?',
+            'error'   => 'Det gick inte att ta bort fältet. Vänligen försök igen.',
             'success' => 'Fält raderat.',
-            'in_use' => 'Fältuppsättningen är fortfarande i bruk.',
-        ],
+            'in_use'   => 'Fältuppsättningen är fortfarande i bruk.',
+        )
 
-    ],
+    ),
 
-    'fieldset_default_value' => [
+    'fieldset_default_value' => array(
 
         'error' => 'Fel vid validering av standardvärden för för fältuppsättningen.',
 
-    ],
+    ),
 
-];
+
+
+
+
+
+);

@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Bileşen adı',
-];
+return array(
+    'title'      				=> 'Bileşen adı',
+);

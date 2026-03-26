@@ -1,9 +1,9 @@
 <?php
 
-return [
+return array(
 
-    'id' => 'ID',
-    'name' => 'Pavadinimas',
-    'users' => 'Naudotojų skaičius',
+    'id'         => 'ID',
+    'name'       => 'Pavadinimas',
+    'users'      => 'Naudotojų skaičius',
 
-];
+);

@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
     'personal_api_keys' => 'សោ API ផ្ទាល់ខ្លួន',
     'personal_access_token' => 'និមិត្តសញ្ញាចូលប្រើផ្ទាល់ខ្លួន',
     'personal_api_keys_success' => 'សោ API ផ្ទាល់ខ្លួន៖ សោត្រូវបានបង្កើតដោយជោគជ័យ',
@@ -14,4 +14,4 @@ return [
     'no_tokens' => 'អ្នក​មិន​បាន​បង្កើត​ថូខឹន​ចូល​ប្រើប្រាស់​ផ្ទាល់ខ្លួន​ណា​មួយ​ទេ។',
     'enable_sounds' => 'បើកបែបផែនសំឡេង',
     'enable_confetti' => 'បើកបែបផែនក្រដាស',
-];
+);

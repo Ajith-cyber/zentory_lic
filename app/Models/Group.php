@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Models\Traits\Searchable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Watson\Validating\ValidatingTrait;
 
 class Group extends SnipeModel
@@ -31,9 +30,8 @@ class Group extends SnipeModel
      * @var bool
      */
     protected $injectUniqueIdentifier = true;
-
-    use Searchable;
     use ValidatingTrait;
+    use Searchable;
 
     /**
      * The attributes that should be included when searching the model.
@@ -53,37 +51,31 @@ class Group extends SnipeModel
      * Establishes the groups -> users relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v1.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function users()
     {
-        return $this->belongsToMany(User::class, 'users_groups');
+        return $this->belongsToMany(\App\Models\User::class, 'users_groups');
     }
 
     /**
      * Get the user that created the group
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v6.3.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function adminuser()
     {
-        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+        return $this->belongsTo(\App\Models\User::class, 'created_by')->withTrashed();
     }
 
     /**
      * Decode JSON permissions into array
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v1.0]
-     *
      * @return array | \stdClass
      */
     public function decodePermissions()
@@ -99,17 +91,15 @@ class Group extends SnipeModel
         if ((is_array($permissions)) && ($permissions)) {
             foreach ($permissions as $permission => $value) {
 
-                if (! is_int($permission)) {
+                if (!is_integer($permission)) {
                     $permissions[$permission] = (int) $value;
                 } else {
                     \Log::info('Weird data here - skipping it');
                     unset($permissions[$permission]);
                 }
             }
-
             return $permissions ?: new \stdClass;
         }
-
         return new \stdClass;
 
     }
@@ -119,6 +109,8 @@ class Group extends SnipeModel
      * BEGIN QUERY SCOPES
      * -----------------------------------------------
      **/
+
+
     public function scopeOrderByCreatedBy($query, $order)
     {
         return $query->leftJoin('users as admin_sort', 'permission_groups.created_by', '=', 'admin_sort.id')->select('permission_groups.*')->orderBy('admin_sort.first_name', $order)->orderBy('admin_sort.last_name', $order);

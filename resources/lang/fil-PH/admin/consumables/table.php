@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Ang Pangalan ng Consumable',
-];
+return array(
+    'title'      				=> 'Ang Pangalan ng Consumable',
+);

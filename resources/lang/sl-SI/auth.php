@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -17,4 +17,4 @@ return [
     'password' => 'Vneseno geslo je napačno.',
     'throttle' => 'Preveč poskusov prijave. Poskusite znova čez :minutes minut.',
 
-];
+);

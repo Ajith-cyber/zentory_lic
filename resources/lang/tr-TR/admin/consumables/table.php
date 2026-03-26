@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Sarf Malzemesi Adı',
-];
+return array(
+    'title'      				=> 'Sarf Malzemesi Adı',
+);

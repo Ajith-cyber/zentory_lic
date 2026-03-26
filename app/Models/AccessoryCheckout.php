@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use App\Helpers\Helper;
+use App\Models\Traits\Acceptable;
 use App\Models\Traits\Searchable;
-use App\Presenters\AccessoryPresenter;
+use App\Presenters\Presentable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
+use Watson\Validating\ValidatingTrait;
 
 /**
  * Model for Accessories.
@@ -23,21 +27,18 @@ class AccessoryCheckout extends Model
         'accessory_id',
         'assigned_to',
         'assigned_type',
-        'note',
+        'note'
     ];
 
-    protected $presenter = AccessoryPresenter::class;
-
+    protected $presenter = \App\Presenters\AccessoryPresenter::class;
     protected $table = 'accessories_checkout';
-
+    
     /**
      * Establishes the accessory checkout -> accessory relationship
      *
      * @author [A. Kroeger]
-     *
      * @since  [v7.0.9]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function accessory()
     {
@@ -48,15 +49,12 @@ class AccessoryCheckout extends Model
     {
         return $this->hasMany(Accessory::class, 'id', 'accessory_id');
     }
-
     /**
      * Establishes the accessory checkout -> user relationship
      *
      * @author [A. Kroeger]
-     *
      * @since  [v7.0.9]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function adminuser()
     {
@@ -67,10 +65,8 @@ class AccessoryCheckout extends Model
      * Get the target this asset is checked out to
      *
      * @author [A. Kroeger]
-     *
      * @since  [v7.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function assignedTo()
     {
@@ -81,9 +77,7 @@ class AccessoryCheckout extends Model
      * Gets the lowercased name of the type of target the asset is assigned to
      *
      * @author [A. Gianotto] [<snipe@snipe.net>]
-     *
      * @since  [v4.0]
-     *
      * @return string
      */
     public function assignedType()
@@ -98,7 +92,6 @@ class AccessoryCheckout extends Model
      * this method is an easy way of seeing if we are checked out to a user.
      *
      * @author [A. Kroeger]
-     *
      * @since  [v7.0]
      */
     public function checkedOutToUser(): bool
@@ -134,8 +127,9 @@ class AccessoryCheckout extends Model
     /**
      * Run additional, advanced searches.
      *
-     * @param  array  $terms  The search terms
-     * @return Builder
+     * @param  \Illuminate\Database\Eloquent\Builder $query
+     * @param  array                                 $terms The search terms
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function advancedTextSearch(Builder $query, array $terms)
     {
@@ -143,7 +137,7 @@ class AccessoryCheckout extends Model
         $userQuery = User::where(
             function ($query) use ($terms) {
                 foreach ($terms as $term) {
-                    $search_str = '%'.$term.'%';
+                    $search_str = '%' . $term . '%';
                     $query->where('first_name', 'like', $search_str)
                         ->orWhere('last_name', 'like', $search_str)
                         ->orWhere('note', 'like', $search_str);
@@ -154,7 +148,7 @@ class AccessoryCheckout extends Model
         $locationQuery = Location::where(
             function ($query) use ($terms) {
                 foreach ($terms as $term) {
-                    $search_str = '%'.$term.'%';
+                    $search_str = '%' . $term . '%';
                     $query->where('name', 'like', $search_str);
                 }
             }
@@ -163,7 +157,7 @@ class AccessoryCheckout extends Model
         $assetQuery = Asset::where(
             function ($query) use ($terms) {
                 foreach ($terms as $term) {
-                    $search_str = '%'.$term.'%';
+                    $search_str = '%' . $term . '%';
                     $query->where('name', 'like', $search_str);
                 }
             }
@@ -187,7 +181,7 @@ class AccessoryCheckout extends Model
         )->orWhere(
             function ($query) use ($terms) {
                 foreach ($terms as $term) {
-                    $search_str = '%'.$term.'%';
+                    $search_str = '%' . $term . '%';
                     $query->where('note', 'like', $search_str);
                 }
             }
@@ -195,4 +189,6 @@ class AccessoryCheckout extends Model
 
         return $query;
     }
+
+
 }

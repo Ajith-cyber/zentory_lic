@@ -3,10 +3,8 @@
 namespace App\Models;
 
 use App\Models\Traits\Searchable;
-use App\Presenters\DepreciationPresenter;
 use App\Presenters\Presentable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
 use Watson\Validating\ValidatingTrait;
 
@@ -14,10 +12,8 @@ class Depreciation extends SnipeModel
 {
     use HasFactory;
 
-    protected $presenter = DepreciationPresenter::class;
-
+    protected $presenter = \App\Presenters\DepreciationPresenter::class;
     use Presentable;
-
     // Declare the rules for the form validation
     protected $rules = [
         'name' => 'required|max:255|unique:depreciations,name',
@@ -32,7 +28,6 @@ class Depreciation extends SnipeModel
      * @var bool
      */
     protected $injectUniqueIdentifier = true;
-
     use ValidatingTrait;
 
     /**
@@ -58,6 +53,7 @@ class Depreciation extends SnipeModel
      */
     protected $searchableRelations = [];
 
+
     public function isDeletable()
     {
         return Gate::allows('delete', $this)
@@ -71,63 +67,57 @@ class Depreciation extends SnipeModel
      * Establishes the depreciation -> models relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v5.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function models()
     {
-        return $this->hasMany(AssetModel::class, 'depreciation_id');
+        return $this->hasMany(\App\Models\AssetModel::class, 'depreciation_id');
     }
 
     /**
      * Establishes the depreciation -> licenses relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v5.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function licenses()
     {
-        return $this->hasMany(License::class, 'depreciation_id');
+        return $this->hasMany(\App\Models\License::class, 'depreciation_id');
     }
 
     /**
      * Establishes the depreciation -> assets relationship
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v5.0]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function assets()
     {
-        return $this->hasManyThrough(Asset::class, AssetModel::class, 'depreciation_id', 'model_id');
+        return $this->hasManyThrough(\App\Models\Asset::class, \App\Models\AssetModel::class, 'depreciation_id', 'model_id');
     }
 
     /**
      * Get the user that created the depreciation
      *
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v7.0.13]
-     *
-     * @return Relation
+     * @return \Illuminate\Database\Eloquent\Relations\Relation
      */
     public function adminuser()
     {
-        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+        return $this->belongsTo(\App\Models\User::class, 'created_by')->withTrashed();
     }
+
 
     /**
      * -----------------------------------------------
      * BEGIN QUERY SCOPES
      * -----------------------------------------------
      **/
+
     public function scopeOrderByCreatedBy($query, $order)
     {
         return $query->leftJoin('users as admin_sort', 'depreciations.created_by', '=', 'admin_sort.id')->select('depreciations.*')->orderBy('admin_sort.first_name', $order)->orderBy('admin_sort.last_name', $order);

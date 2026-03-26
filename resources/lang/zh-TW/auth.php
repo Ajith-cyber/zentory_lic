@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -17,4 +17,4 @@ return [
     'password' => '輸入的密碼不正確',
     'throttle' => 'Too many login attempts. Please try again in :minutes minute(s).',
 
-];
+);

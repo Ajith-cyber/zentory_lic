@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\SamlNonce;
 use Illuminate\Console\Command;
+use App\Models\SamlNonce;
 
 class SamlClearExpiredNonces extends Command
 {
@@ -38,8 +38,7 @@ class SamlClearExpiredNonces extends Command
      */
     public function handle()
     {
-        SamlNonce::where('not_valid_after', '<=', now())->delete();
-
+        SamlNonce::where('not_valid_after','<=',now())->delete();
         return 0;
     }
 }

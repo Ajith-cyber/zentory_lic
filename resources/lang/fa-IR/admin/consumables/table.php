@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'نام های مصرفی',
-];
+return array(
+    'title'      				=> 'نام های مصرفی',
+);

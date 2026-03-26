@@ -20,21 +20,6 @@ class ReportTemplateFactory extends Factory
                 'id' => '1',
             ],
             'created_by' => User::factory(),
-            'is_shared' => 0,
         ];
-    }
-
-    public function shared()
-    {
-        return $this->state(function () {
-            return ['is_shared' => 1];
-        });
-    }
-
-    public function notShared()
-    {
-        return $this->state(function () {
-            return ['is_shared' => 0];
-        });
     }
 }

@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailables\Address;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -43,8 +42,8 @@ class ExpiringAssetsMail extends BaseMailable
         return new Content(
             markdown: 'notifications.markdown.report-expiring-assets',
             with: [
-                'assets' => $this->assets,
-                'threshold' => $this->threshold,
+                'assets'  => $this->assets,
+                'threshold'  => $this->threshold,
             ]
         );
     }
@@ -52,7 +51,7 @@ class ExpiringAssetsMail extends BaseMailable
     /**
      * Get the attachments for the message.
      *
-     * @return array<int, Attachment>
+     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array
     {

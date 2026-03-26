@@ -1,11 +1,11 @@
 <?php
 
-return [
+return array(
 
-    'id' => 'ID',
-    'name' => 'Department Name',
-    'manager' => 'Manager',
-    'location' => 'ლოკაცია',
-    'create' => 'Create Department',
-    'update' => 'Update Department',
-];
+    'id'                        => 'ID',
+    'name'                      => 'Department Name',
+    'manager'                   => 'Manager',
+    'location'                  => 'ლოკაცია',
+    'create'                    => 'Create Department',
+    'update'                    => 'Update Department',
+    );

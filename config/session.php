@@ -174,6 +174,7 @@ return [
 
     'bs_table_storage' => env('BS_TABLE_STORAGE', 'localStorage'),
 
+
     /*
     |--------------------------------------------------------------------------
     | Bootstrap Table Enable Deeplinking

@@ -10,10 +10,10 @@ class CreateManufacturersTest extends TestCase
 {
 
 
-    public function testRequiresPermissionToCreateManufacturer()
+    public function testRequiresPermissionToCreateDepartment()
     {
         $this->actingAsForApi(User::factory()->create())
-            ->postJson(route('api.manufacturers.store'))
+            ->postJson(route('api.departments.store'))
             ->assertForbidden();
     }
 

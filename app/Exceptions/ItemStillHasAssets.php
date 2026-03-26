@@ -2,4 +2,8 @@
 
 namespace App\Exceptions;
 
-class ItemStillHasAssets extends ItemStillHasChildren {}
+use Exception;
+
+class ItemStillHasAssets extends ItemStillHasChildren
+{
+}

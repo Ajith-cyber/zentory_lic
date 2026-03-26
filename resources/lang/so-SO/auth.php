@@ -1,6 +1,6 @@
 <?php
 
-return [
+return array(
 
     /*
     |--------------------------------------------------------------------------
@@ -17,4 +17,4 @@ return [
     'password' => 'Furaha sirta ah ee la bixiyay waa khalad.',
     'throttle' => 'Too many login attempts. Please try again in :minutes minute(s).',
 
-];
+);

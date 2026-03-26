@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Paturējamais nosaukums',
-];
+return array(
+    'title'      				=> 'Paturējamais nosaukums',
+);

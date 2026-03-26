@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Nama yang boleh digunakan',
-];
+return array(
+    'title'      				=> 'Nama yang boleh digunakan',
+);

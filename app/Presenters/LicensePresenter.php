@@ -9,192 +9,52 @@ class LicensePresenter extends Presenter
 {
     /**
      * Json Column Layout for bootstrap table
-     *
      * @return string
      */
     public static function dataTableLayout()
     {
         $layout = [
+
             [
-                'field' => 'id',
-                'searchable' => false,
-                'sortable' => true,
-                'switchable' => true,
-                'title' => trans('general.id'),
-                'visible' => false,
-            ],  [
                 'field' => 'name',
                 'searchable' => true,
                 'sortable' => true,
                 'switchable' => false,
                 'title' => trans('general.name'),
                 'formatter' => 'licensesLinkFormatter',
-            ], [
-                'field' => 'company',
-                'searchable' => true,
-                'sortable' => true,
-                'switchable' => true,
-                'title' => trans('admin/companies/table.title'),
-                'visible' => false,
-                'formatter' => 'companiesLinkObjFormatter',
-            ], [
-                'field' => 'product_key',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('admin/licenses/form.license_key'),
-                'formatter' => 'licenseKeyFormatter',
-            ], [
-                'field' => 'expiration_date',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('admin/licenses/form.expiration'),
-                'formatter' => 'dateDisplayFormatter',
-            ], [
-                'field' => 'termination_date',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('admin/licenses/form.termination_date'),
-                'formatter' => 'dateDisplayFormatter',
-            ], [
-                'field' => 'license_email',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('admin/licenses/form.to_email'),
-                'formatter' => 'emailFormatter',
-            ], [
-                'field' => 'license_name',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('admin/licenses/form.to_name'),
-            ], [
+            ],
+
+            [
                 'field' => 'category',
                 'searchable' => true,
                 'sortable' => true,
                 'switchable' => true,
                 'title' => trans('general.category'),
-                'visible' => false,
+                'visible' => true,
                 'formatter' => 'categoriesLinkObjFormatter',
-            ], [
-                'field' => 'supplier',
-                'searchable' => true,
-                'sortable' => true,
-                'switchable' => true,
-                'title' => trans('general.supplier'),
-                'visible' => false,
-                'formatter' => 'suppliersLinkObjFormatter',
-            ], [
-                'field' => 'manufacturer',
-                'searchable' => true,
-                'sortable' => true,
-                'title' => trans('general.manufacturer'),
-                'formatter' => 'manufacturersLinkObjFormatter',
-            ],  [
-                'field' => 'min_amt',
-                'searchable' => false,
-                'sortable' => true,
-                'title' => trans('mail.min_QTY'),
-                'formatter' => 'minAmtFormatter',
-                'class' => 'text-right text-padding-number-cell',
-            ], [
+            ],
+
+            [
                 'field' => 'seats',
                 'searchable' => false,
                 'sortable' => true,
                 'title' => trans('admin/accessories/general.total'),
                 'class' => 'text-right text-padding-number-cell',
                 'footerFormatter' => 'qtySumFormatter',
-            ], [
-                'field' => 'free_seats_count',
-                'searchable' => false,
-                'sortable' => true,
-                'title' => trans('admin/accessories/general.remaining'),
-                'class' => 'text-right text-padding-number-cell',
-                'footerFormatter' => 'qtySumFormatter',
-            ], [
-                'field' => 'purchase_date',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.purchase_date'),
-                'formatter' => 'dateDisplayFormatter',
             ],
+
             [
-                'field' => 'depreciation',
+                'field' => 'supplier',
                 'searchable' => true,
                 'sortable' => true,
                 'switchable' => true,
-                'title' => trans('admin/hardware/form.depreciation'),
-                'visible' => false,
-                'formatter' => 'depreciationsLinkObjFormatter',
-            ],
-
-            [
-                'field' => 'maintained',
-                'searchable' => false,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('admin/licenses/form.maintained'),
-                'formatter' => 'trueFalseFormatter',
-            ], [
-                'field' => 'reassignable',
-                'searchable' => false,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('admin/licenses/form.reassignable'),
-                'formatter' => 'trueFalseFormatter',
-            ],
-            [
-                'field' => 'purchase_cost',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.purchase_cost'),
-                'footerFormatter' => 'sumFormatterQuantity',
-                'class' => 'text-right',
-            ], [
-                'field' => 'purchase_order',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('admin/licenses/form.purchase_order'),
-            ], [
-                'field' => 'order_number',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.order_number'),
-            ], [
-                'field' => 'created_by',
-                'searchable' => false,
-                'sortable' => true,
-                'title' => trans('general.created_by'),
-                'visible' => false,
-                'formatter' => 'usersLinkObjFormatter',
-            ], [
-                'field' => 'created_at',
-                'searchable' => false,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.created_at'),
-                'formatter' => 'dateDisplayFormatter',
-            ], [
-                'field' => 'updated_at',
-                'searchable' => false,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.updated_at'),
-                'formatter' => 'dateDisplayFormatter',
-            ],
-            [
-                'field' => 'notes',
-                'searchable' => true,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.notes'),
-                'formatter' => 'notesFormatter',
+                'title' => trans('general.supplier'),
+                'visible' => true,
+                'formatter' => 'suppliersLinkObjFormatter',
             ],
         ];
 
+        // Checkin / Checkout button
         $layout[] = [
             'field' => 'checkincheckout',
             'searchable' => false,
@@ -206,6 +66,7 @@ class LicensePresenter extends Presenter
             'printIgnore' => true,
         ];
 
+        // Actions (Edit/Delete)
         $layout[] = [
             'field' => 'actions',
             'searchable' => false,
@@ -214,16 +75,13 @@ class LicensePresenter extends Presenter
             'title' => trans('table.actions'),
             'formatter' => 'licensesActionsFormatter',
             'printIgnore' => true,
-            'class' => 'hidden-print',
         ];
 
         return json_encode($layout);
     }
 
     /**
-     * Json Column Layout for bootstrap table
-     *
-     * @return string
+     * Seats table layout (keep default – no change needed)
      */
     public static function dataTableLayoutSeats()
     {
@@ -235,7 +93,8 @@ class LicensePresenter extends Presenter
                 'switchable' => true,
                 'title' => trans('general.id'),
                 'visible' => false,
-            ], [
+            ],
+            [
                 'field' => 'assigned_user',
                 'searchable' => false,
                 'sortable' => false,
@@ -243,7 +102,8 @@ class LicensePresenter extends Presenter
                 'title' => trans('admin/licenses/general.user'),
                 'visible' => true,
                 'formatter' => 'usersLinkObjFormatter',
-            ], [
+            ],
+            [
                 'field' => 'assigned_user.email',
                 'searchable' => false,
                 'sortable' => false,
@@ -253,23 +113,6 @@ class LicensePresenter extends Presenter
                 'formatter' => 'emailFormatter',
             ],
             [
-                'field' => 'assigned_user.company',
-                'searchable' => false,
-                'sortable' => false,
-                'switchable' => true,
-                'title' => trans('general.company'),
-                'visible' => true,
-                'formatter' => 'companiesLinkObjFormatter',
-            ],
-            [
-                'field' => 'assigned_user.department',
-                'searchable' => false,
-                'sortable' => false,
-                'switchable' => true,
-                'title' => trans('general.department'),
-                'visible' => false,
-                'formatter' => 'departmentNameLinkFormatter',
-            ], [
                 'field' => 'assigned_asset',
                 'searchable' => false,
                 'sortable' => false,
@@ -277,7 +120,8 @@ class LicensePresenter extends Presenter
                 'title' => trans('admin/licenses/form.asset'),
                 'visible' => true,
                 'formatter' => 'hardwareLinkObjFormatter',
-            ], [
+            ],
+            [
                 'field' => 'location',
                 'searchable' => false,
                 'sortable' => false,
@@ -287,22 +131,6 @@ class LicensePresenter extends Presenter
                 'formatter' => 'locationsLinkObjFormatter',
             ],
             [
-                'field' => 'updated_at',
-                'searchable' => false,
-                'sortable' => true,
-                'visible' => false,
-                'title' => trans('general.updated_at'),
-                'formatter' => 'dateDisplayFormatter',
-            ],
-            [
-                'field' => 'notes',
-                'searchable' => false,
-                'sortable' => false,
-                'visible' => false,
-                'title' => trans('general.notes'),
-                'formatter' => 'notesFormatter',
-            ],
-            [
                 'field' => 'checkincheckout',
                 'searchable' => false,
                 'sortable' => false,
@@ -310,8 +138,6 @@ class LicensePresenter extends Presenter
                 'title' => trans('general.checkin').'/'.trans('general.checkout'),
                 'visible' => true,
                 'formatter' => 'licenseSeatInOutFormatter',
-                'printIgnore' => true,
-                'class' => 'hidden-print',
             ],
         ];
 
@@ -319,24 +145,15 @@ class LicensePresenter extends Presenter
     }
 
     /**
-     * Link to this licenses Name
-     *
-     * @return string
+     * Link to license name
      */
     public function nameUrl()
     {
-        if (auth()->user()->can('view', ['\App\Models\License', $this])) {
-            return '<a href="'.route('licenses.show', $this->id).'">'.e($this->display_name).'</a>';
-        } else {
-            return e($this->display_name);
-        }
-
+        return (string) link_to_route('licenses.show', $this->name, $this->id);
     }
 
     /**
-     * Link to this licenses Name
-     *
-     * @return string
+     * Full name
      */
     public function fullName()
     {
@@ -344,9 +161,15 @@ class LicensePresenter extends Presenter
     }
 
     /**
-     * Url to view this item.
-     *
-     * @return string
+     * Serial URL
+     */
+    public function serialUrl()
+    {
+        return (string) link_to('/licenses/'.$this->id, mb_strimwidth($this->serial, 0, 50, '...'));
+    }
+
+    /**
+     * View URL
      */
     public function viewUrl()
     {

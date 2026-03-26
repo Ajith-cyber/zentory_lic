@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Enw Cydran',
-];
+return array(
+    'title'      				=> 'Enw Cydran',
+);

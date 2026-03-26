@@ -1,59 +1,64 @@
 <?php
 
-return [
+return array(
 
-    'field' => [
-        'invalid' => 'Bidang tersebut tidak tersedia.',
-        'already_added' => 'Bidang sudah ditambahkan',
-        'none_selected' => 'No field selected',
+    'field' => array(
+        'invalid'   => 'Bidang tersebut tidak tersedia.',
+        'already_added'   => 'Bidang sudah ditambahkan',
+        'none_selected'   => 'No field selected',
 
-        'create' => [
-            'error' => 'Bidang gagal dibuat, silahkan coba lagi.',
+        'create' => array(
+            'error'   => 'Bidang gagal dibuat, silahkan coba lagi.',
             'success' => 'Kategori Berhasil dibuat.',
-            'assoc_success' => 'Kategori berhasil ditambahkan ke fieldset.',
-        ],
+            'assoc_success' => 'Kategori berhasil ditambahkan ke fieldset.'
+        ),
 
-        'update' => [
-            'error' => 'Kategori gagal diupdate, silahkan coba lagi',
-            'success' => 'Kategori Berhasil dibuat.',
-        ],
+        'update' => array(
+            'error'   => 'Kategori gagal diupdate, silahkan coba lagi',
+            'success' => 'Kategori Berhasil dibuat.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Apakah Anda yakin ingin menghapus kategori ini?',
-            'error' => 'Terjadi masalah saat menghapus kategori. Silahkan coba lagi.',
+        'delete' => array(
+            'confirm'   	=> 'Apakah Anda yakin ingin menghapus kategori ini?',
+            'error'   => 'Terjadi masalah saat menghapus kategori. Silahkan coba lagi.',
             'success' => 'Kategori berhasil dihapus.',
-            'in_use' => 'Kategori masih digunakan.',
-        ],
+            'in_use'   => 'Kategori masih digunakan.',
+        )
 
-    ],
+    ),
 
-    'fieldset' => [
+    'fieldset' => array(
 
         'does_not_exist' => 'Kategori tidak ada',
 
-        'create' => [
-            'error' => 'Kategori gagal dibuat, silahkan coba lagi.',
-            'success' => 'Kategori Berhasil dibuat.',
-        ],
+        'create' => array(
+            'error'   => 'Kategori gagal dibuat, silahkan coba lagi.',
+            'success' => 'Kategori Berhasil dibuat.'
+        ),
 
-        'update' => [
-            'error' => 'Kategori gagal diupdate, silahkan coba lagi',
-            'success' => 'Kategori Berhasil diperbarui.',
-        ],
+        'update' => array(
+            'error'   => 'Kategori gagal diupdate, silahkan coba lagi',
+            'success' => 'Kategori Berhasil diperbarui.'
+        ),
 
-        'delete' => [
-            'confirm' => 'Apakah Anda yakin ingin menghapus kategori ini?',
-            'error' => 'Terjadi masalah saat menghapus kategori. Silahkan coba lagi.',
+        'delete' => array(
+            'confirm'   	=> 'Apakah Anda yakin ingin menghapus kategori ini?',
+            'error'   => 'Terjadi masalah saat menghapus kategori. Silahkan coba lagi.',
             'success' => 'Kategori berhasil dihapus.',
-            'in_use' => 'Kategori masih digunakan.',
-        ],
+            'in_use'   => 'Kategori masih digunakan.',
+        )
 
-    ],
+    ),
 
-    'fieldset_default_value' => [
+    'fieldset_default_value' => array(
 
         'error' => 'Error validating default fieldset values.',
 
-    ],
+    ),
 
-];
+
+
+
+
+
+);

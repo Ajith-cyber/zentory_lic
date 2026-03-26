@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailables\Address;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -47,10 +46,10 @@ class UnacceptedAssetReminderMail extends BaseMailable
         return new Content(
             markdown: 'notifications.markdown.asset-reminder',
             with: [
-                'count' => $this->count,
-                'assigned_to' => $this->target?->present()->fullName,
-                'link' => route('account.accept'),
-                'accept_url' => $accept_url,
+                'count'        => $this->count,
+                'assigned_to'  => $this->target?->present()->fullName,
+                'link'         => route('account.accept'),
+                'accept_url'   => $accept_url,
             ]
         );
     }
@@ -58,7 +57,7 @@ class UnacceptedAssetReminderMail extends BaseMailable
     /**
      * Get the attachments for the message.
      *
-     * @return array<int, Attachment>
+     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array
     {

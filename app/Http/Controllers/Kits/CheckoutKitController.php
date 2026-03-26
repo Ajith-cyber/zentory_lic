@@ -8,8 +8,6 @@ use App\Models\Asset;
 use App\Models\PredefinedKit;
 use App\Models\User;
 use App\Services\PredefinedKitCheckoutService;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
@@ -22,7 +20,6 @@ use Illuminate\Support\Arr;
 class CheckoutKitController extends Controller
 {
     public $kitService;
-
     use CheckInOutRequest;
 
     public function __construct(PredefinedKitCheckoutService $kitService)
@@ -34,13 +31,11 @@ class CheckoutKitController extends Controller
      * Show Bulk Checkout Page
      *
      * @author [D. Minaev.] [<dmitriy.minaev.v@gmail.com>]
-     *
-     * @return View View to checkout
+     * @return \Illuminate\Contracts\View\View View to checkout
      */
     public function showCheckout(PredefinedKit $kit)
     {
         $this->authorize('checkout', Asset::class);
-
         return view('kits/checkout')->with('kit', $kit);
     }
 
@@ -48,8 +43,7 @@ class CheckoutKitController extends Controller
      * Validate and process the new Predefined Kit data.
      *
      * @author [D. Minaev.] [<dmitriy.minaev.v@gmail.com>]
-     *
-     * @return RedirectResponse
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request, $kit_id)
     {
@@ -58,7 +52,7 @@ class CheckoutKitController extends Controller
             return redirect()->back()->with('error', trans('admin/users/message.user_not_found'));
         }
 
-        $kit = new PredefinedKit;
+        $kit = new PredefinedKit();
         $kit->id = $kit_id;
 
         $checkout_result = $this->kitService->checkout($request, $kit, $user);

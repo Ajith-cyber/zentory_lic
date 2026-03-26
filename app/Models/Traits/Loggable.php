@@ -14,6 +14,7 @@ use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ServerException;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Osama\LaravelTeamsNotification\TeamsNotification;
@@ -26,10 +27,8 @@ trait Loggable
 
     /**
      * @author Daniel Meltzer <dmeltzer.devel@gmail.com>
-     *
      * @since  [v3.4]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function log()
     {
@@ -43,10 +42,8 @@ trait Loggable
 
     /**
      * @author Daniel Meltzer <dmeltzer.devel@gmail.com>
-     *
      * @since  [v3.4]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function logCheckout($note, $target, $action_date = null, $originalValues = [], $quantity = 1)
     {
@@ -74,6 +71,7 @@ trait Loggable
 
         $log->target_type = get_class($target);
         $log->target_id = $target->id;
+
 
         // Figure out what the target is
         if ($log->target_type == Location::class) {
@@ -105,8 +103,9 @@ trait Loggable
 
         $changed = [];
         $array_to_flip = array_keys($fields_array);
-        $array_to_flip = array_merge($array_to_flip, ['name', 'status_id', 'location_id', 'expected_checkin']);
+        $array_to_flip = array_merge($array_to_flip, ['name','status_id','location_id','expected_checkin']);
         $originalValues = array_intersect_key($originalValues, array_flip($array_to_flip));
+
 
         foreach ($originalValues as $key => $value) {
             // TODO - action_date isn't a valid attribute of any first-class object, so we might want to remove this?
@@ -120,7 +119,7 @@ trait Loggable
             // NOTE - if the attribute exists in $originalValues, but *not* in ->getAttributes(), it isn't added to $changed
         }
 
-        if (! empty($changed)) {
+        if (!empty($changed)) {
             $log->log_meta = json_encode($changed);
         }
 
@@ -148,10 +147,8 @@ trait Loggable
 
     /**
      * @author Daniel Meltzer <dmeltzer.devel@gmail.com>
-     *
      * @since  [v3.4]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function logCheckin($target, $note, $action_date = null, $originalValues = [])
     {
@@ -159,7 +156,7 @@ trait Loggable
 
         $fields_array = [];
 
-        if ($target != null) {
+        if($target != null) {
             $log->target_type = get_class($target);
             $log->target_id = $target->id;
 
@@ -193,7 +190,7 @@ trait Loggable
         $log->note = $note;
         $log->action_date = $action_date;
 
-        if (! $action_date) {
+        if (!$action_date) {
             $log->action_date = date('Y-m-d H:i:s');
         }
 
@@ -204,7 +201,7 @@ trait Loggable
         $changed = [];
 
         $array_to_flip = array_keys($fields_array);
-        $array_to_flip = array_merge($array_to_flip, ['name', 'status_id', 'location_id', 'expected_checkin']);
+        $array_to_flip = array_merge($array_to_flip, ['name','status_id','location_id','expected_checkin']);
 
         $originalValues = array_intersect_key($originalValues, array_flip($array_to_flip));
 
@@ -219,7 +216,7 @@ trait Loggable
             }
         }
 
-        if (! empty($changed)) {
+        if (!empty($changed)) {
             $log->log_meta = json_encode($changed);
         }
 
@@ -230,10 +227,8 @@ trait Loggable
 
     /**
      * @author A. Gianotto <snipe@snipe.net>
-     *
      * @since  [v4.0]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function logAudit($note, $location_id, $filename = null, $originalValues = [])
     {
@@ -265,9 +260,10 @@ trait Loggable
             }
         }
 
-        if (! empty($changed)) {
+        if (!empty($changed)) {
             $log->log_meta = json_encode($changed);
         }
+
 
         $location = Location::find($location_id);
         if (static::class == LicenseSeat::class) {
@@ -292,7 +288,7 @@ trait Loggable
             'note' => $note,
         ];
 
-        if (Setting::getSettings()->webhook_selected === 'microsoft' && Str::contains(Setting::getSettings()->webhook_endpoint, 'workflows')) {
+        if(Setting::getSettings()->webhook_selected === 'microsoft' && Str::contains(Setting::getSettings()->webhook_endpoint, 'workflows')) {
 
             $endpoint = Setting::getSettings()->webhook_endpoint;
 
@@ -304,7 +300,7 @@ trait Loggable
             } catch (ConnectException $e) {
                 Log::warning('Teams webhook connection failed', [
                     'endpoint' => $endpoint,
-                    'error' => $e->getMessage(),
+                    'error' => $e->getMessage()
                 ]);
 
             } catch (ServerException $e) {
@@ -328,14 +324,15 @@ trait Loggable
                     'endpoint' => $endpoint,
                     'error' => $e->getMessage(),
                 ]);
-            } catch (Throwable $e) {
+            }catch (Throwable $e) {
                 Log::error('Teams webhook failed unexpectedly', [
                     'endpoint' => $endpoint,
                     'exception' => get_class($e),
                     'error' => $e->getMessage(),
                 ]);
             }
-        } else {
+        }
+        else {
             Setting::getSettings()->notify(new AuditNotification($params));
         }
 
@@ -344,10 +341,8 @@ trait Loggable
 
     /**
      * @author Daniel Meltzer <dmeltzer.devel@gmail.com>
-     *
      * @since  [v3.5]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function logCreate($note = null)
     {
@@ -375,10 +370,8 @@ trait Loggable
 
     /**
      * @author Daniel Meltzer <dmeltzer.devel@gmail.com>
-     *
      * @since  [v3.4]
-     *
-     * @return Actionlog
+     * @return \App\Models\Actionlog
      */
     public function logUpload($filename, $note)
     {
@@ -408,6 +401,7 @@ trait Loggable
      * Returns the latest acceptance ActionLog that contains a signature
      * from $user or null if there is none
      *
+     * @param  User $user
      * @return null|Actionlog
      **/
     public function getLatestSignedAcceptance(User $user)

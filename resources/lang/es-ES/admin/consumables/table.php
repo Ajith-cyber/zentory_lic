@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Nombre del consumible',
-];
+return array(
+    'title'      				=> 'Nombre del consumible',
+);

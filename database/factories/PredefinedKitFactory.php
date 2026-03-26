@@ -2,11 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\PredefinedKit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<PredefinedKit>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\PredefinedKit>
  */
 class PredefinedKitFactory extends Factory
 {

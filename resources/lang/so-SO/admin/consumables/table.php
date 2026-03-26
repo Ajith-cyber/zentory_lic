@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Magaca la isticmaali karo',
-];
+return array(
+    'title'      				=> 'Magaca la isticmaali karo',
+);

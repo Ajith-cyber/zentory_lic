@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class UpdateAssetModelsTest extends TestCase
 {
-    public function testPermissionRequiredToUpdateAssetModel()
+    public function testPermissionRequiredToStoreAssetModel()
     {
         $this->actingAs(User::factory()->create())
             ->put(route('models.update', ['model' => AssetModel::factory()->create()]), [

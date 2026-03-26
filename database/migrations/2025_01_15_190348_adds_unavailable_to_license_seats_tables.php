@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -12,10 +11,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('license_seats', function (Blueprint $table) {
-            $table->addColumn('boolean', 'unreassignable_seat')->default(false)->after('assigned_to');
+           $table->addColumn('boolean', 'unreassignable_seat')->default(false)->after('assigned_to');
         });
     }
-
     /**
      * Reverse the migrations.
      */

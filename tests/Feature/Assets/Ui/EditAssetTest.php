@@ -15,7 +15,7 @@ use Tests\TestCase;
 class EditAssetTest extends TestCase
 {
 
-    public function testPermissionRequiredToViewEditAssetPage()
+    public function testPermissionRequiredToViewAsset()
     {
         $asset = Asset::factory()->create();
         $this->actingAs(User::factory()->create())

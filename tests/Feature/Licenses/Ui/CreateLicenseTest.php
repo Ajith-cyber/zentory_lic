@@ -10,7 +10,7 @@ use Tests\TestCase;
 
 class CreateLicenseTest extends TestCase
 {
-    public function testPermissionRequiredToCreateLicense()
+    public function testPermissionRequiredToViewLicense()
     {
         $license = License::factory()->create();
         $this->actingAs(User::factory()->create())

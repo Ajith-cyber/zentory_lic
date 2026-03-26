@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Ingoa Ingoa',
-];
+return array(
+    'title'      				=> 'Ingoa Ingoa',
+);

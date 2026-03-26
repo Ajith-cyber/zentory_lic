@@ -1,5 +1,5 @@
 <?php
 
-return [
-    'title' => 'Komponentnamn',
-];
+return array(
+    'title'      				=> 'Komponentnamn',
+);
