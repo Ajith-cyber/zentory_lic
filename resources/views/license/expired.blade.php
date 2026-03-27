@@ -1,137 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<title>App Zentory - License Expired</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Expired</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+        }
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+        .container {
+            text-align: center;
+            padding: 50px;
+            background: #16213e;
+            border-radius: 16px;
+            border: 2px solid #e74c3c;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(231, 76, 60, 0.3);
+        }
 
-.card {
-    background: white;
-    width: 520px;
-    max-width: 90%;
-    padding: 40px;
-    border-radius: 14px;
-    text-align: center;
-    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
-}
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #2563eb;
-    margin-bottom: 10px;
-}
+        h1 {
+            font-size: 32px;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
 
-.icon {
-    font-size: 65px;
-    color: #ef4444;
-}
+        p {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
 
-h1 {
-    color: #ef4444;
-    margin-top: 15px;
-}
+        .message-box {
+            background: #0f3460;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            color: #f0c040;
+            font-size: 14px;
+        }
 
-.message {
-    margin-top: 15px;
-    font-size: 16px;
-    color: #374151;
-}
+        .contact-box {
+            background: #1a1a2e;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
 
-.info-box {
-    margin-top: 25px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    padding: 15px;
-    border-radius: 8px;
-    color: #991b1b;
-}
+        .contact-box h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
 
-.footer {
-    margin-top: 25px;
-    font-size: 14px;
-    color: #6b7280;
-    border-top: 1px solid #e5e7eb;
-    padding-top: 15px;
-}
+        .contact-box p {
+            color: #ccc;
+            font-size: 14px;
+            margin: 0;
+        }
 
-.btn {
-    margin-top: 25px;
-    display: inline-block;
-    padding: 12px 24px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-}
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
 
-.btn:hover {
-    background: #1d4ed8;
-}
+        .btn:hover {
+            background: #2980b9;
+        }
 
-</style>
-
+        .footer-text {
+            margin-top: 25px;
+            color: #555;
+            font-size: 12px;
+        }
+    </style>
 </head>
-
 <body>
+    <div class="container">
 
-<div class="card">
+        <div class="icon">🔒</div>
 
-<div class="logo">
-Zentory
-</div>
+        <h1>License Expired</h1>
 
-<div class="icon">
-⚠
-</div>
+        <p>Your application license has expired or is not active.<br>
+           Please renew your license to continue using the system.</p>
 
-<h1>Subscription Expired</h1>
+        @if(session('message'))
+            <div class="message-box">
+                ⚠️ {{ session('message') }}
+            </div>
+        @endif
 
-<p class="message">
-Your license has expired and access to this system is currently restricted.
-Please renew your subscription to continue using <b> Zentory</b>.
-</p>
+        <div class="contact-box">
+            <h3>📞 Contact Your Administrator</h3>
+            <p>To renew your license, please contact your system administrator or vendor to get a new license key.</p>
+        </div>
 
-<div class="info-box">
+        @auth
+            @if(auth()->user()->isSuperUser())
+                <a href="{{ route('license.index') }}" class="btn">
+                    🔑 Go to License Settings
+                </a>
+            @endif
+        @endauth
 
-Customer: <b>{{ $customer ?? 'Local' }}</b><br><br>
+        <div class="footer-text">
+            &copy; {{ date('Y') }} — All rights reserved
+        </div>
 
-License Expired On:<br>
-<b>{{ $expiry ?? '26/01/01' }}</b>
-
-</div>
-
-<a href="#" class="btn">
-Contact Support
-</a>
-
-<div class="footer">
-
-Support Email:<br>
-support@zentory.com
-
-<br><br>
-
-© {{ date('Y') }} App Zentory
-
-</div>
-
-</div>
-
+    </div>
 </body>
-
 </html>
+
+

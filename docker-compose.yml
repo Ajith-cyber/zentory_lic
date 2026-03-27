@@ -1,37 +1,97 @@
-# Compose file for production.
+# # Compose file for production.
 
-volumes:
-  db_data:
-  storage:
+# volumes:
+#   db_data:
+#   storage:
+
+# services:
+#   app:
+#     image: snipe/snipe-it:${APP_VERSION:-latest}
+#     restart: unless-stopped
+#     volumes:
+#       - storage:/var/lib/snipeit
+#     ports:
+#       - "${APP_PORT:-8000}:80"
+#     depends_on:
+#       db:
+#         condition: service_healthy
+#         restart: true
+#     env_file:
+#       - .env
+
+#   db:
+#     image: mariadb:11.4.7
+#     restart: unless-stopped
+#     volumes:
+#       - db_data:/var/lib/mysql
+#     environment:
+#       MYSQL_DATABASE: ${DB_DATABASE}
+#       MYSQL_USER: ${DB_USERNAME}
+#       MYSQL_PASSWORD: ${DB_PASSWORD}
+#       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+#     healthcheck:
+#       # https://mariadb.com/kb/en/using-healthcheck-sh/#compose-file-example
+#       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+#       interval: 5s
+#       timeout: 1s
+#       retries: 5
+
+
+version: '3.8'
 
 services:
-  app:
-    image: snipe/snipe-it:${APP_VERSION:-latest}
-    restart: unless-stopped
-    volumes:
-      - storage:/var/lib/snipeit
-    ports:
-      - "${APP_PORT:-8000}:80"
-    depends_on:
-      db:
-        condition: service_healthy
-        restart: true
-    env_file:
-      - .env
 
-  db:
-    image: mariadb:11.4.7
+  # ══════════════════════════════
+  # Snipe-IT App
+  # ══════════════════════════════
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: snipeit_app
     restart: unless-stopped
+    ports:
+      - "80:80"
     volumes:
-      - db_data:/var/lib/mysql
+      - snipeit_uploads:/var/www/html/public/uploads
+      - snipeit_storage:/var/www/html/storage
+    depends_on:
+      - db
+    env_file:
+      - .env.docker
+
+  # ══════════════════════════════
+  # MySQL Database
+  # ══════════════════════════════
+  db:
+    image: mysql:8.0
+    container_name: snipeit_db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE}
-      MYSQL_USER: ${DB_USERNAME}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    healthcheck:
-      # https://mariadb.com/kb/en/using-healthcheck-sh/#compose-file-example
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 5s
-      timeout: 1s
-      retries: 5
+      MYSQL_DATABASE: snipeit
+      MYSQL_USER: snipeit
+      MYSQL_PASSWORD: snipeit_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - snipeit_db:/var/lib/mysql
+
+  # ══════════════════════════════
+  # phpMyAdmin
+  # ══════════════════════════════
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: snipeit_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: snipeit
+      PMA_PASSWORD: snipeit_pass
+
+volumes:
+  snipeit_db:
+  snipeit_uploads:
+  snipeit_storage:

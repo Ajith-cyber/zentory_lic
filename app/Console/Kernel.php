@@ -29,6 +29,9 @@ class Kernel extends ConsoleKernel
         $schedule->command('backup:clean')->daily();
         $schedule->command('auth:clear-resets')->everyFifteenMinutes();
         $schedule->command('saml:clear_expired_nonces')->weekly();
+
+          // 🔔 License expiry notification — runs daily at 9AM
+        $schedule->command('license:notify')->dailyAt('09:00');
     }
 
     /**

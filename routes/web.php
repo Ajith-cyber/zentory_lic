@@ -775,3 +775,23 @@ Route::middleware(['auth'])->get(
     ->breadcrumbs(fn (Trail $trail) =>
     $trail->push('Home', route('home'))
     );
+
+
+
+
+// ═══════════════════════════════════════
+// 🔐 LICENSE MANAGER ROUTES (Super Admin)
+// ═══════════════════════════════════════
+
+// License expired page (no auth needed - anyone can see this)
+Route::get('/license/expired', function () {
+    return view('license.expired');
+})->name('license.expired');
+
+// License management (auth required)
+Route::middleware(['auth'])->prefix('license')->name('license.')->group(function () {
+    Route::get('/',            [App\Http\Controllers\LicenseManagerController::class, 'index'])      ->name('index');
+    Route::post('/store',      [App\Http\Controllers\LicenseManagerController::class, 'store'])      ->name('store');
+    Route::post('/deactivate', [App\Http\Controllers\LicenseManagerController::class, 'deactivate'])->name('deactivate');
+});
+

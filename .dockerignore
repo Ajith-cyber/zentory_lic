@@ -10,4 +10,6 @@ storage/framework/cache/*
 node_modules
 .vagrant
 .idea
+generate_license.php
+
 

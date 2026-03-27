@@ -1244,6 +1244,7 @@
                             @endif
 
 
+
                             @can('superadmin')
                                 <li>
                                     <a href="{{ route('settings.index') }}">
@@ -1251,7 +1252,18 @@
                                         <span class="sr-only">{{ trans('general.admin') }}</span>
                                     </a>
                                 </li>
+
+                                {{-- 🔐 LICENSE MANAGER LINK --}}
+                                <li class="{{ request()->routeIs('license.*') ? 'active' : '' }}">
+                                    <a href="{{ route('license.index') }}" title="License Manager">
+                                        <i class="fas fa-key"></i>
+                                        <span class="sr-only">License Manager</span>
+                                    </a>
+                                </li>
                             @endcan
+
+
+
                         </ul>
                     </div>
                 </nav>
@@ -1780,8 +1792,84 @@
                     </div>
 
 
+          
+
+
                     <!-- Content -->
                     <div id="{!! (request()->is('*api*') ? 'app' : 'webui') !!}">
+
+                        {{-- ══════════════════════════════════════ --}}
+                        {{-- 🔐 LICENSE WARNING BANNER             --}}
+                        {{-- ══════════════════════════════════════ --}}
+                        @if(auth()->check())
+                            @php
+                                $licenseExpired      = \App\Models\LicenseManager::isExpired();
+                                $licenseExpiringSoon = \App\Models\LicenseManager::isExpiringSoon();
+                                $daysLeft            = \App\Models\LicenseManager::daysRemaining();
+                            @endphp
+
+                            {{-- ❌ EXPIRED BANNER --}}
+                            @if($licenseExpired)
+                                <div style="
+                                    background: #e74c3c;
+                                    color: #fff;
+                                    padding: 12px 20px;
+                                    text-align: center;
+                                    font-size: 15px;
+                                    font-weight: bold;
+                                    position: sticky;
+                                    top: 0;
+                                    z-index: 9999;
+                                    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                                ">
+                                    🔴 &nbsp;
+                                    <strong>LICENSE EXPIRED!</strong>
+                                    &nbsp;—&nbsp;
+                                    Your license has expired.
+                                    @if(auth()->user()->isSuperUser())
+                                        &nbsp;
+                                        <a href="{{ route('license.index') }}"
+                                           style="color:#fff; text-decoration:underline; font-weight:bold;">
+                                            Click here to renew →
+                                        </a>
+                                    @else
+                                        &nbsp; Please contact your administrator immediately.
+                                    @endif
+                                </div>
+
+                            {{-- ⚠️ EXPIRING SOON BANNER --}}
+                            @elseif($licenseExpiringSoon)
+                                <div style="
+                                    background: {{ $daysLeft <= 7 ? '#e67e22' : '#f39c12' }};
+                                    color: #fff;
+                                    padding: 12px 20px;
+                                    text-align: center;
+                                    font-size: 15px;
+                                    font-weight: bold;
+                                    position: sticky;
+                                    top: 0;
+                                    z-index: 9999;
+                                    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                                ">
+                                    {{ $daysLeft <= 7 ? '🔴' : '⚠️' }} &nbsp;
+                                    <strong>LICENSE EXPIRING SOON!</strong>
+                                    &nbsp;—&nbsp;
+                                    Expires in <strong>{{ $daysLeft }} day{{ $daysLeft == 1 ? '' : 's' }}</strong>.
+                                    @if(auth()->user()->isSuperUser())
+                                        &nbsp;
+                                        <a href="{{ route('license.index') }}"
+                                           style="color:#fff; text-decoration:underline; font-weight:bold;">
+                                            Renew now →
+                                        </a>
+                                    @else
+                                        &nbsp; Please contact your administrator.
+                                    @endif
+                                </div>
+                            @endif
+
+                        @endif
+                        {{-- END LICENSE BANNER --}}
+
                         @yield('content')
                     </div>
 
